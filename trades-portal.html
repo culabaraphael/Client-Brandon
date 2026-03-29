@@ -1,0 +1,2535 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trades Portal | The ADU Exchange</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@400;700;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0A1A2F',
+                        lime: '#C8FF00',
+                        slate: '#64748b',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Blueprint Texture Overlay */
+        .blueprint-bg {
+            background-image:
+                linear-gradient(rgba(10, 26, 47, 0.95), rgba(10, 26, 47, 0.9)),
+                url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .construction-bg {
+            background-image:
+                linear-gradient(rgba(10, 26, 47, 0.92), rgba(10, 26, 47, 0.88)),
+                url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=2531&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Card Hover Effects */
+        .hover-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .hover-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(200, 255, 0, 0.25);
+        }
+
+        /* Mega Menu Logic (Simple CSS Hover) */
+        .group:hover .mega-menu {
+            display: grid;
+        }
+
+        .aisle-card {
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .aisle-card:hover {
+            border-left-color: #C8FF00;
+            background-color: rgba(200, 255, 0, 0.03);
+            transform: translateX(8px);
+        }
+
+        /* Premium Tier Glow */
+        .premium-glow {
+            box-shadow: 0 0 40px rgba(200, 255, 0, 0.3);
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 40px rgba(200, 255, 0, 0.3);
+            }
+
+            50% {
+                box-shadow: 0 0 60px rgba(200, 255, 0, 0.5);
+            }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Pattern Backgrounds */
+        .dot-pattern {
+            background-image: radial-gradient(#C8FF00 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* Badge Styles */
+        .badge-exclusive {
+            background: linear-gradient(135deg, #C8FF00 0%, #a3d900 100%);
+            color: #0A1A2F;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.8;
+            }
+        }
+
+        /* Tab Styles */
+        .tab-button {
+            transition: all 0.3s ease;
+        }
+
+        .tab-button.active {
+            background-color: #C8FF00;
+            color: #0A1A2F;
+            font-weight: 800;
+        }
+
+        /* Bid Request Button Style */
+        .bid-request-btn {
+            transition: all 0.3s ease;
+        }
+
+        .bid-request-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(200, 255, 0, 0.4);
+        }
+
+        /* ═══ FIND-A-TRADE BANNER ═══ */
+        .fat-section {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(180deg, #eef0f2 0%, #e4e7eb 50%, #ebeef1 100%);
+        }
+
+        .fat-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(10, 26, 47, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(10, 26, 47, 0.02) 1px, transparent 1px);
+            background-size: 56px 56px;
+            mask-image: radial-gradient(ellipse 70% 60% at 75% 30%, black 0%, transparent 70%);
+            -webkit-mask-image: radial-gradient(ellipse 70% 60% at 75% 30%, black 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .fat-section::after {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -5%;
+            width: 35%;
+            height: 180%;
+            background: linear-gradient(165deg, transparent 44%, rgba(200, 255, 0, 0.04) 44%, rgba(200, 255, 0, 0.07) 48%, rgba(200, 255, 0, 0.04) 52%, transparent 52%);
+            transform: rotate(-4deg);
+            pointer-events: none;
+        }
+
+        .fat-orb {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(10, 26, 47, 0.04);
+            pointer-events: none;
+        }
+
+        .fat-orb-1 {
+            width: 460px;
+            height: 460px;
+            top: -100px;
+            right: -80px;
+        }
+
+        .fat-orb-2 {
+            width: 300px;
+            height: 300px;
+            bottom: -60px;
+            left: -60px;
+            border-color: rgba(10, 26, 47, 0.03);
+        }
+
+        .fat-ticker-track {
+            display: flex;
+            width: max-content;
+            animation: fatScroll 50s linear infinite;
+        }
+
+        @keyframes fatScroll {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .fat-ticker-track:hover {
+            animation-play-state: paused;
+        }
+
+        .fat-beacon {
+            position: relative;
+            z-index: 1;
+        }
+
+        .fat-beacon::before,
+        .fat-beacon::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            z-index: -1;
+        }
+
+        .fat-beacon::before {
+            background: rgba(200, 255, 0, 0.3);
+            animation: fatPulse 2.5s ease-out infinite;
+        }
+
+        .fat-beacon::after {
+            background: rgba(200, 255, 0, 0.15);
+            animation: fatPulse 2.5s ease-out 0.8s infinite;
+        }
+
+        @keyframes fatPulse {
+            0% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: scale(1.3);
+                opacity: 0;
+            }
+        }
+
+        .fat-vc {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .fat-vc::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            bottom: 10px;
+            width: 2px;
+            border-radius: 2px;
+            background: transparent;
+            transition: all 0.3s ease;
+        }
+
+        .fat-vc:hover {
+            background: rgba(10, 26, 47, 0.03);
+            transform: translateX(6px);
+        }
+
+        .fat-vc:hover::before {
+            background: #C8FF00;
+            top: 6px;
+            bottom: 6px;
+        }
+
+        .fat-in {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .fat-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-navy font-sans">
+
+    <!-- === TOP NAVIGATION === -->
+    <nav class="bg-navy text-white sticky top-0 z-50 shadow-lg border-b-4 border-lime">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <!-- Logo -->
+                <div aria-label="The ADU Exchange Home" class="flex-shrink-0 flex items-center cursor-pointer" onclick="window.location.href='https://theaduexchange.com/index.html'">
+                    <img alt="The ADU Exchange Logo" class="h-14 w-auto object-contain rounded-lg"
+                        src="ADU Depot Logo Square.PNG" />
+                </div>
+                <!-- Desktop Menu -->
+                <div aria-label="Primary" class="hidden md:flex items-center space-x-8">
+                    <a class="hover:text-lime transition font-medium" href="index.html">
+                        Home
+                    </a>
+                    <!-- Department Mega Menu Trigger -->
+                    <div class="relative group py-6">
+                        <button aria-expanded="false" aria-haspopup="true"
+                            class="flex items-center gap-1 hover:text-lime transition font-semibold">
+                            Departments
+                            <i class="h-4 w-4" data-lucide="chevron-down">
+                            </i>
+                        </button>
+                        <!-- Dropdown -->
+                        <div
+                            class="mega-menu hidden absolute left-1/2 -translate-x-1/2 mt-6 w-[750px] bg-white text-navy shadow-2xl rounded-lg p-6 border-t-4 border-lime grid-cols-3 gap-4 z-50">
+                            <a class="block p-4 hover:bg-gray-50 rounded-lg transition"
+                                href="https://theaduexchange.com/Homeowners-Central-Adu-Exchange.html">
+                                <div class="text-lime font-bold text-xs uppercase mb-1">
+                                    DIY &amp; Planning
+                                </div>
+                                <div class="font-serif font-bold text-lg">
+                                    Homeowners
+                                </div>
+                                <div class="text-sm text-gray-500">
+                                    Feasibility, Designs &amp; The $2,500 Package
+                                </div>
+                            </a>
+                            <a class="block p-4 hover:bg-gray-50 rounded-lg transition"
+                                href="https://theaduexchange.com/trades-portal.html">
+                                <div class="text-lime font-bold text-xs uppercase mb-1">
+                                    Pro Desk
+                                </div>
+                                <div class="font-serif font-bold text-lg">
+                                    Trades &amp; Builders
+                                </div>
+                                <div class="text-sm text-gray-500">
+                                    Get leads, view scopes &amp; referral program
+                                </div>
+                            </a>
+                            <a class="block p-4 hover:bg-gray-50 rounded-lg transition"
+                                href="https://theaduexchange.com/real-estate-pros.html">
+                                <div class="text-lime font-bold text-xs uppercase mb-1">
+                                    Affiliate Center
+                                </div>
+                                <div class="font-serif font-bold text-lg">
+                                    Real Estate Professionals
+                                </div>
+                                <div class="text-sm text-gray-500">
+                                    Win listings &amp; boost GCI with ADUs
+                                </div>
+                            </a>
+                            <a class="block p-4 hover:bg-gray-50 rounded-lg transition"
+                                href="https://theaduexchange.com/bank-vault-financing.html">
+                                <div class="text-lime font-bold text-xs uppercase mb-1">
+                                    Financial Services
+                                </div>
+                                <div class="font-serif font-bold text-lg">
+                                    Financing - The Bank Vault
+                                </div>
+                                <div class="text-sm text-gray-500">
+                                    Loans, HELOCs &amp; financial strategies
+                                </div>
+                            </a>
+                            <a class="block p-4 hover:bg-gray-50 rounded-lg transition"
+                                href="https://theaduexchange.com/courthouse_home_with_insurance-1.html">
+                                <div class="text-lime font-bold text-xs uppercase mb-1">
+                                    Legal Services
+                                </div>
+                                <div class="font-serif font-bold text-lg">
+                                    Legal and Permitting - The Court House
+                                </div>
+                                <div class="text-sm text-gray-500">
+                                    Contracts, permits &amp; compliance guidance
+                                </div>
+                            </a>
+                            <a class="block p-4 hover:bg-gray-50 rounded-lg transition relative"
+                                href="https://theaduexchange.com/accessories-hub-furniture.html">
+                                <div class="text-lime font-bold text-xs uppercase mb-1">
+                                    Accessories
+                                </div>
+                                <div class="font-serif font-bold text-lg">
+                                    Solar • Smart Home • ADA
+                                </div>
+                                <div class="text-sm text-gray-500">
+                                    Complete your ADU with smart upgrades
+                                </div>
+                            </a>
+                            <a class="block p-4 hover:bg-gray-50 rounded-lg transition relative"
+                                href="https://theaduexchange.com/breaking-adu-news.html">
+                                <div class="text-lime font-bold text-xs uppercase mb-1">
+                                    LOCAL ADU NEWS
+                                </div>
+                                <div class="font-serif font-bold text-lg">
+                                    The News Room
+                                </div>
+                                <div class="text-sm text-gray-500">
+                                    The latest ADU news and updates around the New England region
+                                </div>
+                            </a>
+                            <a class="block p-4 hover:bg-gray-50 rounded-lg transition relative"
+                                href="https://theaduexchange.com/adu-exchange-building-department-resource-initiative.html">
+                                <div class="text-lime font-bold text-xs uppercase mb-1">
+                                    MUNICIPALITY RESOURCES
+                                </div>
+                                <div class="font-serif font-bold text-lg">
+                                    Town Hall - The Municipality Resource Center
+                                </div>
+                                <div class="text-sm text-gray-500">
+                                    Helping municipalities streamline their ADU permitting process
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <a class="hover:text-lime transition font-medium" href="index.html#feasibility">
+                        Feasibility Center
+                    </a>
+                    <a class="hover:text-lime transition font-medium"
+                        href="https://theaduexchange.com/adu-exchange-adu-blueprint-marketplace.html">
+                        Designs
+                    </a>
+                    <a class="hover:text-lime transition font-medium"
+                        href="https://theaduexchange.com/about-the-adu-exchange.html">
+                        About Us
+                    </a>
+                </div>
+                <!-- Right Actions -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <a class="bg-white text-navy px-4 py-2 rounded font-bold text-sm hover:bg-lime transition shadow-md uppercase tracking-wider"
+                        href="https://theaduexchange.com/adu-exchange-easy-solution.html">
+                        The Easy Solution
+                    </a>
+                </div>
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button aria-label="Open navigation menu" class="text-white hover:text-lime p-2"
+                        id="mobile-menu-button">
+                        <i class="h-8 w-8" data-lucide="menu">
+                        </i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu Panel -->
+        <div class="md:hidden hidden bg-navy border-t border-lime transition-all duration-300 ease-in-out"
+            id="mobile-menu">
+            <div class="px-4 py-4 space-y-3">
+                <a class="block text-white hover:text-lime font-medium py-2" href="index.html">
+                    Home
+                </a>
+                <a class="block text-white hover:text-lime font-medium py-2"
+                    href="https://theaduexchange.com/Homeowners-Central-Adu-Exchange.html">
+                    Homeowners
+                </a>
+                <a class="block text-white hover:text-lime font-medium py-2"
+                    href="https://theaduexchange.com/trades-portal.html">
+                    Trades &amp; Builders
+                </a>
+                <a class="block text-white hover:text-lime font-medium py-2"
+                    href="https://theaduexchange.com/real-estate-pros.html">
+                    Real Estate Professionals
+                </a>
+                <a class="block text-white hover:text-lime font-medium py-2"
+                    href="https://theaduexchange.com/bank-vault-financing.html">
+                    Financing - The Bank Vault
+                </a>
+                <a class="block text-white hover:text-lime font-medium py-2"
+                    href="https://theaduexchange.com/courthouse_home_with_insurance-1.html">
+                    Legal - The Court House
+                </a>
+                <a class="block text-white hover:text-lime font-medium py-2"
+                    href="https://theaduexchange.com/accessories-hub-furniture.html">
+                    Accessories
+                </a>
+                <a class="block text-white hover:text-lime font-medium py-2"
+                    href="https://theaduexchange.com/breaking-adu-news.html">
+                    The News Room
+                </a>
+                <a class="block text-white hover:text-lime font-medium py-2"
+                    href="https://theaduexchange.com/adu-exchange-building-department-resource-initiative.html">
+                    Municipality Resources
+                </a>
+                <a class="block text-white hover:text-lime font-medium py-2" href="index.html#feasibility">
+                    Feasibility Center
+                </a>
+                <a class="block text-white hover:text-lime font-medium py-2"
+                    href="https://theaduexchange.com/adu-exchange-adu-blueprint-marketplace.html">
+                    Designs
+                </a>
+                <a class="block text-white hover:text-lime font-medium py-2" href="https://theaduexchange.com/adu-depot-coming-soon.html">
+                    Shop
+                </a>
+                <a class="block text-lime hover:text-white font-bold py-2 uppercase"
+                    href="https://theaduexchange.com/adu-exchange-easy-solution.html">
+                    The Easy
+                    Solution
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- === HERO SECTION === -->
+    <section class="blueprint-bg py-24 relative overflow-hidden">
+        <div class="absolute inset-0 dot-pattern opacity-20"></div>
+
+        <div class="max-w-7xl mx-auto px-4 relative z-10">
+            <div class="text-center mb-12">
+                <div
+                    class="inline-block bg-lime text-navy px-6 py-2 rounded-full font-black text-sm uppercase tracking-wider mb-6">
+                    The ADU Exchange Trades Portal
+                </div>
+                <h1 class="font-serif text-5xl md:text-7xl font-black text-white mb-6 leading-tight">
+                    Connect. Build. <span class="text-lime">Grow.</span>
+                </h1>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto mb-10">
+                    New England's premier marketplace connecting homeowners with qualified ADU professionals. Browse by
+                    trade, compare qualifications, and build your dream ADU.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="https://theaduexchange.com/adu-exchange-trade-partner-search.html"
+                        class="bg-lime text-navy px-10 py-4 rounded-xl font-black text-lg hover:bg-white transition shadow-xl inline-flex items-center justify-center gap-3">
+                        <i data-lucide="search" class="w-6 h-6"></i>
+                        Browse Trades
+                    </a>
+                    <a href="https://theaduexchange.com/adu-exchange-trade-partner-sign-up.html"
+                        class="bg-transparent border-2 border-white text-white px-10 py-4 rounded-xl font-bold text-lg hover:bg-white hover:text-navy transition inline-flex items-center justify-center gap-3">
+                        <i data-lucide="briefcase" class="w-6 h-6"></i>
+                        Join as a Trade
+                    </a>
+                </div>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+                <div class="text-center">
+                    <div class="font-serif text-4xl font-black text-lime mb-2">100%</div>
+                    <div class="text-white text-sm font-medium uppercase tracking-wider">License Compliant</div>
+                </div>
+                <div class="text-center">
+                    <div class="font-serif text-4xl font-black text-lime mb-2">6</div>
+                    <div class="text-white text-sm font-medium uppercase tracking-wider">NE States</div>
+                </div>
+                <div class="text-center">
+                    <div class="font-serif text-4xl font-black text-lime mb-2">10</div>
+                    <div class="text-white text-sm font-medium uppercase tracking-wider">Trade Aisles</div>
+                </div>
+                <div class="text-center">
+                    <div class="font-serif text-4xl font-black text-lime mb-2">100%</div>
+                    <div class="text-white text-sm font-medium uppercase tracking-wider">ADU Focused</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- === FIND-A-TRADE BANNER === -->
+    <section class="fat-section py-14 md:py-20 lg:py-24" id="find-a-trade">
+        <div class="fat-orb fat-orb-1"></div>
+        <div class="fat-orb fat-orb-2"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- LIVE TICKER -->
+            <div class="fat-in overflow-hidden rounded-xl border border-navy/[0.08] bg-navy shadow-lg mb-12 md:mb-16">
+                <div class="flex items-center">
+                    <div
+                        class="flex-shrink-0 bg-lime text-navy px-4 py-3 font-black text-[10px] uppercase tracking-[0.2em] flex items-center gap-2.5 z-10">
+                        <span class="relative flex h-2 w-2">
+                            <span
+                                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-navy/50"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-navy"></span>
+                        </span>
+                        LIVE
+                    </div>
+                    <div class="overflow-hidden flex-1 py-3">
+                        <div class="fat-ticker-track">
+                            <span class="text-white/50 text-xs font-medium px-8">Licensed electrician verified —
+                                Worcester
+                                County</span>
+                            <span class="text-lime/40 text-[8px]">◆</span>
+                            <span class="text-white/50 text-xs font-medium px-8">New ADU architect joined — Barnstable,
+                                MA</span>
+                            <span class="text-lime/40 text-[8px]">◆</span>
+                            <span class="text-white/50 text-xs font-medium px-8">Foundation contractor available —
+                                Bristol
+                                County</span>
+                            <span class="text-lime/40 text-[8px]">◆</span>
+                            <span class="text-white/50 text-xs font-medium px-8">3 plumbing pros verified this week —
+                                Essex
+                                County</span>
+                            <span class="text-lime/40 text-[8px]">◆</span>
+                            <span class="text-white/50 text-xs font-medium px-8">Master Certified solar installer —
+                                Norfolk
+                                County</span>
+                            <span class="text-lime/40 text-[8px]">◆</span>
+                            <span class="text-white/50 text-xs font-medium px-8">HVAC specialist listed — Middlesex
+                                County</span>
+                            <span class="text-lime/40 text-[8px]">◆</span>
+                            <span class="text-white/50 text-xs font-medium px-8">Bid request: 600 sq ft detached ADU —
+                                Plymouth</span>
+                            <span class="text-lime/40 text-[8px]">◆</span>
+                            <span class="text-white/50 text-xs font-medium px-8">Licensed electrician verified —
+                                Worcester
+                                County</span>
+                            <span class="text-lime/40 text-[8px]">◆</span>
+                            <span class="text-white/50 text-xs font-medium px-8">New ADU architect joined — Barnstable,
+                                MA</span>
+                            <span class="text-lime/40 text-[8px]">◆</span>
+                            <span class="text-white/50 text-xs font-medium px-8">Foundation contractor available —
+                                Bristol
+                                County</span>
+                            <span class="text-lime/40 text-[8px]">◆</span>
+                            <span class="text-white/50 text-xs font-medium px-8">3 plumbing pros verified this week —
+                                Essex
+                                County</span>
+                            <span class="text-lime/40 text-[8px]">◆</span>
+                            <span class="text-white/50 text-xs font-medium px-8">Master Certified solar installer —
+                                Norfolk
+                                County</span>
+                            <span class="text-lime/40 text-[8px]">◆</span>
+                            <span class="text-white/50 text-xs font-medium px-8">HVAC specialist listed — Middlesex
+                                County</span>
+                            <span class="text-lime/40 text-[8px]">◆</span>
+                            <span class="text-white/50 text-xs font-medium px-8">Bid request: 600 sq ft detached ADU —
+                                Plymouth</span>
+                            <span class="text-lime/40 text-[8px]">◆</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CENTERED HEADLINE + CTA -->
+            <div class="text-center max-w-3xl mx-auto">
+
+                <div
+                    class="fat-in inline-flex items-center gap-2.5 bg-navy/[0.06] border border-navy/10 rounded-full px-5 py-2 mb-7">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-navy"></i>
+                    <span class="text-navy text-[11px] font-extrabold uppercase tracking-[0.14em]">Verified
+                        Professionals
+                        Only</span>
+                </div>
+
+                <h2
+                    class="fat-in font-serif text-[2.6rem] md:text-5xl lg:text-[3.8rem] font-black text-navy leading-[1.06] mb-6">
+                    Find Your
+                    <span class="relative inline-block">
+                        <span class="text-navy">ADU Pro</span>
+                        <svg class="absolute -bottom-1 left-0 w-full" viewBox="0 0 200 8" fill="none">
+                            <path d="M2 6C50 1 130 1 198 4" stroke="#C8FF00" stroke-width="3" stroke-linecap="round" />
+                        </svg>
+                    </span>
+                    in Minutes.
+                </h2>
+
+                <p class="fat-in text-gray-500 text-lg md:text-xl leading-relaxed mb-10 max-w-2xl mx-auto">
+                    Browse <strong class="text-navy font-semibold">500+ pre-screened, licensed trades</strong> across 10
+                    construction aisles — from architects to solar installers. Every pro is verified for your peace of
+                    mind.
+                </p>
+
+                <div class="fat-in mb-8">
+                    <a href="https://theaduexchange.com/adu-exchange-trade-partner-search.html"
+                        class="fat-beacon group inline-flex items-center gap-3 bg-lime text-navy rounded-xl font-black text-lg tracking-tight hover:bg-navy hover:text-lime transition-colors shadow-xl"
+                        style="padding:18px 40px;">
+                        <i data-lucide="search" class="w-6 h-6 transition-transform group-hover:scale-110"></i>
+                        Search Trades Now
+                        <i data-lucide="arrow-right"
+                            class="w-5 h-5 transition-transform group-hover:translate-x-1.5"></i>
+                    </a>
+                </div>
+
+                <div class="fat-in flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+                    <div class="flex items-center gap-1.5">
+                        <i data-lucide="circle-check" class="w-3.5 h-3.5 text-lime"></i>
+                        <span class="text-gray-500 text-xs font-semibold">License Verified</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <i data-lucide="circle-check" class="w-3.5 h-3.5 text-lime"></i>
+                        <span class="text-gray-500 text-xs font-semibold">Insurance Confirmed</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <i data-lucide="circle-check" class="w-3.5 h-3.5 text-lime"></i>
+                        <span class="text-gray-500 text-xs font-semibold">Always Free for Homeowners</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DIVIDER -->
+            <div class="fat-in my-14 md:my-16 h-px bg-gradient-to-r from-transparent via-navy/[0.08] to-transparent">
+            </div>
+
+            <!-- DUAL VALUE CARDS -->
+            <div class="grid md:grid-cols-2 gap-5 md:gap-6">
+
+                <!-- HOMEOWNER -->
+                <div class="fat-in rounded-2xl border border-navy/[0.08] bg-white overflow-hidden shadow-sm">
+                    <div class="flex items-center gap-3 px-7 py-5 border-b border-navy/[0.05] bg-navy/[0.02]">
+                        <div
+                            class="w-10 h-10 rounded-lg bg-lime/15 border border-lime/20 flex items-center justify-center">
+                            <i data-lucide="home" class="w-5 h-5 text-navy"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-serif text-lg font-bold text-navy leading-tight">For Homeowners</h3>
+                            <span class="text-gray-400 text-[10px] font-extrabold uppercase tracking-[0.12em]">Search
+                                Free ·
+                                Always</span>
+                        </div>
+                        <div class="hidden sm:block px-3 py-1 rounded-full bg-lime/15 border border-lime/25">
+                            <span class="text-navy text-[10px] font-black uppercase tracking-wider">$0 Cost</span>
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-1">
+                        <div class="fat-vc flex items-start gap-3.5 p-3 rounded-lg">
+                            <div
+                                class="w-7 h-7 rounded bg-lime/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="search" class="w-3.5 h-3.5 text-navy"></i>
+                            </div>
+                            <div>
+                                <p class="text-navy text-sm font-semibold leading-snug">Search by trade, county, or
+                                    build
+                                    phase</p>
+                                <p class="text-gray-400 text-xs mt-0.5">Find the right specialist in seconds</p>
+                            </div>
+                        </div>
+                        <div class="fat-vc flex items-start gap-3.5 p-3 rounded-lg">
+                            <div
+                                class="w-7 h-7 rounded bg-lime/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="file-text" class="w-3.5 h-3.5 text-navy"></i>
+                            </div>
+                            <div>
+                                <p class="text-navy text-sm font-semibold leading-snug">Request competitive bids — one
+                                    click
+                                </p>
+                                <p class="text-gray-400 text-xs mt-0.5">Qualified pros come to you — no cold-calling</p>
+                            </div>
+                        </div>
+                        <div class="fat-vc flex items-start gap-3.5 p-3 rounded-lg">
+                            <div
+                                class="w-7 h-7 rounded bg-lime/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-navy"></i>
+                            </div>
+                            <div>
+                                <p class="text-navy text-sm font-semibold leading-snug">Every pro is license-verified
+                                    &amp;
+                                    insured</p>
+                                <p class="text-gray-400 text-xs mt-0.5">We screen so you don't have to</p>
+                            </div>
+                        </div>
+                        <div class="fat-vc flex items-start gap-3.5 p-3 rounded-lg">
+                            <div
+                                class="w-7 h-7 rounded bg-lime/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="images" class="w-3.5 h-3.5 text-navy"></i>
+                            </div>
+                            <div>
+                                <p class="text-navy text-sm font-semibold leading-snug">Real portfolios &amp;
+                                    ADU-specific
+                                    reviews</p>
+                                <p class="text-gray-400 text-xs mt-0.5">Actual project photos — not generic star ratings
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-7 pb-7">
+                        <a href="https://theaduexchange.com/adu-exchange-trade-partner-search.html"
+                            class="group flex items-center justify-center gap-2.5 w-full bg-lime text-navy py-3.5 rounded-xl font-black text-sm hover:bg-navy hover:text-lime transition shadow-md">
+                            <i data-lucide="search" class="w-4 h-4"></i>
+                            Find My ADU Pros
+                            <i data-lucide="arrow-right"
+                                class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- TRADE PARTNER -->
+                <div class="fat-in rounded-2xl border border-navy/10 bg-navy overflow-hidden shadow-lg">
+                    <div class="flex items-center gap-3 px-7 py-5 border-b border-white/[0.06] bg-white/[0.02]">
+                        <div
+                            class="w-10 h-10 rounded-lg bg-lime/15 border border-lime/20 flex items-center justify-center">
+                            <i data-lucide="briefcase" class="w-5 h-5 text-lime"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-serif text-lg font-bold text-white leading-tight">For Trade Partners</h3>
+                            <span class="text-lime/50 text-[10px] font-extrabold uppercase tracking-[0.12em]">Grow · Get
+                                Found · Get Hired</span>
+                        </div>
+                        <div class="hidden sm:block px-3 py-1 rounded-full bg-lime/10 border border-lime/20">
+                            <span class="text-lime text-[10px] font-black uppercase tracking-wider">SIGN-UP TODAY</span>
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-1">
+                        <div class="fat-vc flex items-start gap-3.5 p-3 rounded-lg">
+                            <div
+                                class="w-7 h-7 rounded bg-lime/[0.08] flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="target" class="w-3.5 h-3.5 text-lime/80"></i>
+                            </div>
+                            <div>
+                                <p class="text-white/80 text-sm font-semibold leading-snug">High-intent homeowner leads
+                                    —
+                                    direct to you</p>
+                                <p class="text-white/30 text-xs mt-0.5">Real projects, real budgets — no tire kickers
+                                </p>
+                            </div>
+                        </div>
+                        <div class="fat-vc flex items-start gap-3.5 p-3 rounded-lg">
+                            <div
+                                class="w-7 h-7 rounded bg-lime/[0.08] flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="award" class="w-3.5 h-3.5 text-lime/80"></i>
+                            </div>
+                            <div>
+                                <p class="text-white/80 text-sm font-semibold leading-snug">Earn the ADU Exchange
+                                    Certified
+                                    badge</p>
+                                <p class="text-white/30 text-xs mt-0.5">Stand out as a verified ADU specialist</p>
+                            </div>
+                        </div>
+                        <div class="fat-vc flex items-start gap-3.5 p-3 rounded-lg">
+                            <div
+                                class="w-7 h-7 rounded bg-lime/[0.08] flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="layers" class="w-3.5 h-3.5 text-lime/80"></i>
+                            </div>
+                            <div>
+                                <p class="text-white/80 text-sm font-semibold leading-snug">List across multiple aisles
+                                    at
+                                    once</p>
+                                <p class="text-white/30 text-xs mt-0.5">Electrician + solar? Appear in both searches</p>
+                            </div>
+                        </div>
+                        <div class="fat-vc flex items-start gap-3.5 p-3 rounded-lg">
+                            <div
+                                class="w-7 h-7 rounded bg-lime/[0.08] flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="trending-up" class="w-3.5 h-3.5 text-lime/80"></i>
+                            </div>
+                            <div>
+                                <p class="text-white/80 text-sm font-semibold leading-snug">Receive bid requests
+                                    straight in
+                                    your inbox</p>
+                                <p class="text-white/30 text-xs mt-0.5">We send the work to you — zero ad spend</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-7 pb-7">
+                        <a href="https://theaduexchange.com/adu-exchange-trade-partner-sign-up.html"
+                            class="group flex items-center justify-center gap-2.5 w-full border-2 border-lime text-lime py-3.5 rounded-xl font-black text-sm hover:bg-lime hover:text-navy transition shadow-lg shadow-lime/5">
+                            <i data-lucide="briefcase" class="w-4 h-4"></i>
+                            Sign-Up Today
+                            <i data-lucide="arrow-right"
+                                class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- === CONSTRUCTION AISLES === -->
+    <section id="aisles" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-navy mb-6">Browse by Construction Phase</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Navigate our organized "Aisles" to find specialists for every stage of your ADU build.
+                </p>
+            </div>
+
+            <!-- Aisles Grid -->
+            <div class="space-y-6">
+
+                <!-- AISLE 1: Plan & Design -->
+                <div
+                    class="aisle-card bg-gradient-to-r from-purple-50/50 via-white to-purple-50/50 rounded-2xl p-8 shadow-xl border-2 border-purple-300 relative overflow-hidden">
+                    <!-- Premium Background Accent -->
+                    <div class="absolute top-0 right-0 w-64 h-64 opacity-5">
+                        <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=2531&auto=format&fit=crop"
+                            alt="" class="w-full h-full object-cover">
+                    </div>
+
+                    <!-- BID REQUEST BUTTON - Upper Right -->
+                    <a href="#bid-request"
+                        class="bid-request-btn absolute top-4 right-4 z-20 bg-lime text-navy px-4 py-2 rounded-lg font-black text-sm hover:bg-navy hover:text-lime transition shadow-lg inline-flex items-center gap-2">
+                        <i data-lucide="file-text" class="w-4 h-4"></i>
+                        Bid Request
+                    </a>
+
+                    <div class="flex items-start gap-6 relative z-10">
+                        <div
+                            class="w-20 h-20 bg-gradient-to-br from-purple-600 to-purple-500 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg">
+                            <i data-lucide="pen-tool" class="w-10 h-10 text-white"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-4 flex-wrap">
+                                <h3 class="font-serif text-3xl font-bold text-navy">Plan & Design Aisle</h3>
+                                <span
+                                    class="bg-gradient-to-r from-purple-600 to-purple-500 text-white px-4 py-1 rounded-full text-xs font-black uppercase shadow-md">
+                                    DESIGN & PLANNING
+                                </span>
+                            </div>
+                            <p class="text-gray-700 mb-6 text-lg font-medium">Turn your vision into reality with expert
+                                planning and design professionals.</p>
+
+                            <div class="grid md:grid-cols-3 gap-4 mb-6">
+                                <div
+                                    class="bg-white p-5 rounded-xl border-2 border-purple-200 hover:border-purple-500 hover:shadow-lg transition">
+                                    <div class="font-bold text-navy mb-2 flex items-center gap-2">
+                                        <i data-lucide="ruler" class="w-5 h-5 text-purple-600"></i>
+                                        Architects
+                                    </div>
+                                    <p class="text-sm text-gray-600">Licensed architects specializing in ADU design and
+                                        permitting</p>
+                                </div>
+                                <div
+                                    class="bg-white p-5 rounded-xl border-2 border-purple-200 hover:border-purple-500 hover:shadow-lg transition">
+                                    <div class="font-bold text-navy mb-2 flex items-center gap-2">
+                                        <i data-lucide="drafting-compass" class="w-5 h-5 text-purple-600"></i>
+                                        Engineers
+                                    </div>
+                                    <p class="text-sm text-gray-600">Structural and civil engineers for code-compliant
+                                        plans</p>
+                                </div>
+                                <div
+                                    class="bg-white p-5 rounded-xl border-2 border-purple-200 hover:border-purple-500 hover:shadow-lg transition">
+                                    <div class="font-bold text-navy mb-2 flex items-center gap-2">
+                                        <i data-lucide="palette" class="w-5 h-5 text-purple-600"></i>
+                                        Interior Designers
+                                    </div>
+                                    <p class="text-sm text-gray-600">Create beautiful, functional interior spaces</p>
+                                </div>
+                            </div>
+
+                            <!-- Plan & Design CTA -->
+                            <div class="bg-gradient-to-r from-purple-600 to-purple-500 rounded-xl p-6 mt-6">
+                                <div class="flex items-center justify-between flex-wrap gap-4">
+                                    <div>
+                                        <div class="text-white font-black text-sm uppercase tracking-wider mb-2">For
+                                            Design Professionals</div>
+                                        <div class="text-white font-bold text-lg">Join The Plan & Design Aisle</div>
+                                        <p class="text-purple-100 text-sm mt-1">Connect with homeowners planning their
+                                            ADU builds</p>
+                                    </div>
+                                    <a href="#blueprints"
+                                        class="bg-white text-purple-600 px-8 py-3 rounded-lg font-black hover:bg-lime hover:text-navy transition shadow-lg inline-flex items-center gap-2 whitespace-nowrap">
+                                        Browse Blueprints <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AISLE 2: Site Preparation -->
+                <div
+                    class="aisle-card bg-gradient-to-r from-amber-50/50 via-white to-amber-50/50 rounded-2xl p-8 shadow-xl border-2 border-amber-300 relative overflow-hidden">
+                    <!-- Premium Background Accent -->
+                    <div class="absolute top-0 right-0 w-64 h-64 opacity-5">
+                        <img src="https://images.unsplash.com/photo-1617791160505-6f00504e3519?q=80&w=2064&auto=format&fit=crop"
+                            alt="" class="w-full h-full object-cover">
+                    </div>
+
+                    <!-- BID REQUEST BUTTON - Upper Right -->
+                    <a href="#bid-request"
+                        class="bid-request-btn absolute top-4 right-4 z-20 bg-lime text-navy px-4 py-2 rounded-lg font-black text-sm hover:bg-navy hover:text-lime transition shadow-lg inline-flex items-center gap-2">
+                        <i data-lucide="file-text" class="w-4 h-4"></i>
+                        Bid Request
+                    </a>
+
+                    <div class="flex items-start gap-6 relative z-10">
+                        <div
+                            class="w-20 h-20 bg-gradient-to-br from-amber-600 to-amber-500 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg">
+                            <i data-lucide="shovel" class="w-10 h-10 text-white"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-4 flex-wrap">
+                                <h3 class="font-serif text-3xl font-bold text-navy">Site Prep Aisle</h3>
+                                <span
+                                    class="bg-gradient-to-r from-amber-600 to-amber-500 text-white px-4 py-1 rounded-full text-xs font-black uppercase shadow-md">
+                                    SITE PREPARATION
+                                </span>
+                            </div>
+                            <p class="text-gray-700 mb-6 text-lg font-medium">Prepare your property for construction
+                                with excavation and grading experts.</p>
+
+                            <div class="grid md:grid-cols-2 gap-4 mb-6">
+                                <div
+                                    class="bg-white p-5 rounded-xl border-2 border-amber-200 hover:border-amber-500 hover:shadow-lg transition">
+                                    <div class="font-bold text-navy mb-2 flex items-center gap-2">
+                                        <i data-lucide="truck" class="w-5 h-5 text-amber-600"></i>
+                                        Excavation Contractors
+                                    </div>
+                                    <p class="text-sm text-gray-600">Site clearing, grading, and foundation prep</p>
+                                </div>
+                                <div
+                                    class="bg-white p-5 rounded-xl border-2 border-amber-200 hover:border-amber-500 hover:shadow-lg transition">
+                                    <div class="font-bold text-navy mb-2 flex items-center gap-2">
+                                        <i data-lucide="sprout" class="w-5 h-5 text-amber-600"></i>
+                                        Landscapers
+                                    </div>
+                                    <p class="text-sm text-gray-600">Site preparation and finish landscaping services
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Site Prep CTA -->
+                            <div class="bg-gradient-to-r from-amber-600 to-amber-500 rounded-xl p-6 mt-6">
+                                <div class="flex items-center justify-between flex-wrap gap-4">
+                                    <div>
+                                        <div class="text-white font-black text-sm uppercase tracking-wider mb-2">For
+                                            Site Prep Professionals</div>
+                                        <div class="text-white font-bold text-lg">Join The Site Prep Aisle</div>
+                                        <p class="text-amber-100 text-sm mt-1">Connect with homeowners starting their
+                                            ADU projects</p>
+                                    </div>
+                                    <a href="#for-trades"
+                                        class="bg-white text-amber-600 px-8 py-3 rounded-lg font-black hover:bg-lime hover:text-navy transition shadow-lg inline-flex items-center gap-2 whitespace-nowrap">
+                                        View Plans <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AISLE 3: Framing & Rough-Ins -->
+                <div
+                    class="aisle-card bg-gradient-to-r from-orange-50/50 via-white to-orange-50/50 rounded-2xl p-8 shadow-xl border-2 border-orange-300 relative overflow-hidden">
+                    <!-- Premium Background Accent -->
+                    <div class="absolute top-0 right-0 w-64 h-64 opacity-5">
+                        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=2070&auto=format&fit=crop"
+                            alt="" class="w-full h-full object-cover">
+                    </div>
+
+                    <!-- BID REQUEST BUTTON - Upper Right -->
+                    <a href="#bid-request"
+                        class="bid-request-btn absolute top-4 right-4 z-20 bg-lime text-navy px-4 py-2 rounded-lg font-black text-sm hover:bg-navy hover:text-lime transition shadow-lg inline-flex items-center gap-2">
+                        <i data-lucide="file-text" class="w-4 h-4"></i>
+                        Bid Request
+                    </a>
+
+                    <div class="flex items-start gap-6 relative z-10">
+                        <div
+                            class="w-20 h-20 bg-gradient-to-br from-orange-600 to-orange-500 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg">
+                            <i data-lucide="hammer" class="w-10 h-10 text-white"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-4 flex-wrap">
+                                <h3 class="font-serif text-3xl font-bold text-navy">Framing & Rough-Ins Aisle</h3>
+                                <span
+                                    class="bg-gradient-to-r from-orange-600 to-orange-500 text-white px-4 py-1 rounded-full text-xs font-black uppercase shadow-md">
+                                    FRAMING & STRUCTURE
+                                </span>
+                            </div>
+                            <p class="text-gray-700 mb-6 text-lg font-medium">Build the structure with experienced
+                                framing and foundation specialists.</p>
+
+                            <div class="grid md:grid-cols-3 gap-4 mb-6">
+                                <div
+                                    class="bg-white p-5 rounded-xl border-2 border-orange-200 hover:border-orange-500 hover:shadow-lg transition">
+                                    <div class="font-bold text-navy mb-2 flex items-center gap-2">
+                                        <i data-lucide="box" class="w-5 h-5 text-orange-600"></i>
+                                        Foundation Contractors
+                                    </div>
+                                    <p class="text-sm text-gray-600">Concrete work and foundation systems</p>
+                                </div>
+                                <div
+                                    class="bg-white p-5 rounded-xl border-2 border-orange-200 hover:border-orange-500 hover:shadow-lg transition">
+                                    <div class="font-bold text-navy mb-2 flex items-center gap-2">
+                                        <i data-lucide="hammer" class="w-5 h-5 text-orange-600"></i>
+                                        Framing Carpenters
+                                    </div>
+                                    <p class="text-sm text-gray-600">Expert structural framing and rough carpentry</p>
+                                </div>
+                                <div
+                                    class="bg-white p-5 rounded-xl border-2 border-orange-200 hover:border-orange-500 hover:shadow-lg transition">
+                                    <div class="font-bold text-navy mb-2 flex items-center gap-2">
+                                        <i data-lucide="home" class="w-5 h-5 text-orange-600"></i>
+                                        Exteriors Contractors
+                                    </div>
+                                    <p class="text-sm text-gray-600">Siding, roofing, windows, and exterior finishes</p>
+                                </div>
+                            </div>
+
+                            <!-- Framing CTA -->
+                            <div class="bg-gradient-to-r from-orange-600 to-orange-500 rounded-xl p-6 mt-6">
+                                <div class="flex items-center justify-between flex-wrap gap-4">
+                                    <div>
+                                        <div class="text-white font-black text-sm uppercase tracking-wider mb-2">For
+                                            Framing Professionals</div>
+                                        <div class="text-white font-bold text-lg">Join The Framing & Rough-Ins Aisle
+                                        </div>
+                                        <p class="text-orange-100 text-sm mt-1">Build the backbone of quality ADU
+                                            projects</p>
+                                    </div>
+                                    <a href="#for-trades"
+                                        class="bg-white text-orange-600 px-8 py-3 rounded-lg font-black hover:bg-lime hover:text-navy transition shadow-lg inline-flex items-center gap-2 whitespace-nowrap">
+                                        View Plans <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AISLE 4: MEP (Mechanical, Electrical, Plumbing) -->
+                <div
+                    class="aisle-card bg-gradient-to-r from-cyan-50/50 via-white to-cyan-50/50 rounded-2xl p-8 shadow-xl border-2 border-cyan-300 relative overflow-hidden">
+                    <!-- Premium Background Accent -->
+                    <div class="absolute top-0 right-0 w-64 h-64 opacity-5">
+                        <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?q=80&w=2070&auto=format&fit=crop"
+                            alt="" class="w-full h-full object-cover">
+                    </div>
+
+                    <!-- BID REQUEST BUTTON - Upper Right -->
+                    <a href="#bid-request"
+                        class="bid-request-btn absolute top-4 right-4 z-20 bg-lime text-navy px-4 py-2 rounded-lg font-black text-sm hover:bg-navy hover:text-lime transition shadow-lg inline-flex items-center gap-2">
+                        <i data-lucide="file-text" class="w-4 h-4"></i>
+                        Bid Request
+                    </a>
+
+                    <div class="flex items-start gap-6 relative z-10">
+                        <div
+                            class="w-20 h-20 bg-gradient-to-br from-cyan-600 to-cyan-500 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg">
+                            <i data-lucide="zap" class="w-10 h-10 text-white"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-4 flex-wrap">
+                                <h3 class="font-serif text-3xl font-bold text-navy">MEP Aisle</h3>
+                                <span
+                                    class="bg-gradient-to-r from-cyan-600 to-cyan-500 text-white px-4 py-1 rounded-full text-xs font-black uppercase shadow-md">
+                                    MECHANICAL • ELECTRICAL • PLUMBING
+                                </span>
+                            </div>
+                            <p class="text-gray-700 mb-6 text-lg font-medium">Critical systems installation by licensed
+                                professionals.</p>
+
+                            <div class="grid md:grid-cols-3 gap-4 mb-6">
+                                <div
+                                    class="bg-white p-5 rounded-xl border-2 border-cyan-200 hover:border-cyan-500 hover:shadow-lg transition">
+                                    <div class="font-bold text-navy mb-2 flex items-center gap-2">
+                                        <i data-lucide="droplet" class="w-5 h-5 text-cyan-600"></i>
+                                        Licensed Plumbers
+                                    </div>
+                                    <p class="text-sm text-gray-600">Water supply, drainage, and gas line installation
+                                    </p>
+                                </div>
+                                <div
+                                    class="bg-white p-5 rounded-xl border-2 border-cyan-200 hover:border-cyan-500 hover:shadow-lg transition">
+                                    <div class="font-bold text-navy mb-2 flex items-center gap-2">
+                                        <i data-lucide="zap" class="w-5 h-5 text-cyan-600"></i>
+                                        Licensed Electricians
+                                    </div>
+                                    <p class="text-sm text-gray-600">Electrical systems, panels, and smart home
+                                        integration</p>
+                                </div>
+                                <div
+                                    class="bg-white p-5 rounded-xl border-2 border-cyan-200 hover:border-cyan-500 hover:shadow-lg transition">
+                                    <div class="font-bold text-navy mb-2 flex items-center gap-2">
+                                        <i data-lucide="wind" class="w-5 h-5 text-cyan-600"></i>
+                                        HVAC Specialists
+                                    </div>
+                                    <p class="text-sm text-gray-600">Heating, cooling, and ventilation systems</p>
+                                </div>
+                            </div>
+
+                            <!-- MEP CTA -->
+                            <div class="bg-gradient-to-r from-cyan-600 to-cyan-500 rounded-xl p-6 mt-6">
+                                <div class="flex items-center justify-between flex-wrap gap-4">
+                                    <div>
+                                        <div class="text-white font-black text-sm uppercase tracking-wider mb-2">For MEP
+                                            Professionals</div>
+                                        <div class="text-white font-bold text-lg">Join The MEP Aisle</div>
+                                        <p class="text-cyan-100 text-sm mt-1">Power the infrastructure of modern ADUs
+                                        </p>
+                                    </div>
+                                    <a href="#for-trades"
+                                        class="bg-white text-cyan-600 px-8 py-3 rounded-lg font-black hover:bg-lime hover:text-navy transition shadow-lg inline-flex items-center gap-2 whitespace-nowrap">
+                                        View Plans <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AISLE 5: Finishes & Details -->
+                <div
+                    class="aisle-card bg-gradient-to-r from-pink-50/50 via-white to-pink-50/50 rounded-2xl p-8 shadow-xl border-2 border-pink-300 relative overflow-hidden">
+                    <!-- Premium Background Accent -->
+                    <div class="absolute top-0 right-0 w-64 h-64 opacity-5">
+                        <img src="https://images.unsplash.com/photo-1615460549969-36fa19521a4f?q=80&w=2070&auto=format&fit=crop"
+                            alt="" class="w-full h-full object-cover">
+                    </div>
+
+                    <!-- BID REQUEST BUTTON - Upper Right -->
+                    <a href="#bid-request"
+                        class="bid-request-btn absolute top-4 right-4 z-20 bg-lime text-navy px-4 py-2 rounded-lg font-black text-sm hover:bg-navy hover:text-lime transition shadow-lg inline-flex items-center gap-2">
+                        <i data-lucide="file-text" class="w-4 h-4"></i>
+                        Bid Request
+                    </a>
+
+                    <div class="flex items-start gap-6 relative z-10">
+                        <div
+                            class="w-20 h-20 bg-gradient-to-br from-pink-600 to-pink-500 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg">
+                            <i data-lucide="paint-bucket" class="w-10 h-10 text-white"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-4 flex-wrap">
+                                <h3 class="font-serif text-3xl font-bold text-navy">Finishes & Details Aisle</h3>
+                                <span
+                                    class="bg-gradient-to-r from-pink-600 to-pink-500 text-white px-4 py-1 rounded-full text-xs font-black uppercase shadow-md">
+                                    FINISHES & DETAILS
+                                </span>
+                            </div>
+                            <p class="text-gray-700 mb-6 text-lg font-medium">Transform your space with professional
+                                finishing touches.</p>
+
+                            <div class="grid md:grid-cols-3 gap-4 mb-6">
+                                <div
+                                    class="bg-white p-5 rounded-xl border-2 border-pink-200 hover:border-pink-500 hover:shadow-lg transition">
+                                    <div class="font-bold text-navy mb-2 flex items-center gap-2">
+                                        <i data-lucide="square" class="w-5 h-5 text-pink-600"></i>
+                                        Drywall & Plaster
+                                    </div>
+                                    <p class="text-sm text-gray-600">Interior walls, ceilings, texture finishes</p>
+                                </div>
+                                <div
+                                    class="bg-white p-5 rounded-xl border-2 border-pink-200 hover:border-pink-500 hover:shadow-lg transition">
+                                    <div class="font-bold text-navy mb-2 flex items-center gap-2">
+                                        <i data-lucide="paint-bucket" class="w-5 h-5 text-pink-600"></i>
+                                        Painters
+                                    </div>
+                                    <p class="text-sm text-gray-600">Interior and exterior painting</p>
+                                </div>
+                                <div
+                                    class="bg-white p-5 rounded-xl border-2 border-pink-200 hover:border-pink-500 hover:shadow-lg transition">
+                                    <div class="font-bold text-navy mb-2 flex items-center gap-2">
+                                        <i data-lucide="layers" class="w-5 h-5 text-pink-600"></i>
+                                        Flooring
+                                    </div>
+                                    <p class="text-sm text-gray-600">Hardwood, tile, vinyl installation</p>
+                                </div>
+                                <div
+                                    class="bg-white p-5 rounded-xl border-2 border-pink-200 hover:border-pink-500 hover:shadow-lg transition">
+                                    <div class="font-bold text-navy mb-2 flex items-center gap-2">
+                                        <i data-lucide="grid" class="w-5 h-5 text-pink-600"></i>
+                                        Tile Installers
+                                    </div>
+                                    <p class="text-sm text-gray-600">Kitchen, bath, and floor tiling</p>
+                                </div>
+                                <div
+                                    class="bg-white p-5 rounded-xl border-2 border-pink-200 hover:border-pink-500 hover:shadow-lg transition">
+                                    <div class="font-bold text-navy mb-2 flex items-center gap-2">
+                                        <i data-lucide="door-open" class="w-5 h-5 text-pink-600"></i>
+                                        Finish Carpenters
+                                    </div>
+                                    <p class="text-sm text-gray-600">Trim, doors, cabinets, millwork</p>
+                                </div>
+                                <div
+                                    class="bg-white p-5 rounded-xl border-2 border-pink-200 hover:border-pink-500 hover:shadow-lg transition">
+                                    <div class="font-bold text-navy mb-2 flex items-center gap-2">
+                                        <i data-lucide="droplet" class="w-5 h-5 text-pink-600"></i>
+                                        Plumbing Fixtures
+                                    </div>
+                                    <p class="text-sm text-gray-600">Sinks, faucets, toilets, shower systems</p>
+                                </div>
+                            </div>
+
+                            <!-- Finishes CTA -->
+                            <div class="bg-gradient-to-r from-pink-600 to-pink-500 rounded-xl p-6 mt-6">
+                                <div class="flex items-center justify-between flex-wrap gap-4">
+                                    <div>
+                                        <div class="text-white font-black text-sm uppercase tracking-wider mb-2">For
+                                            Finish Professionals</div>
+                                        <div class="text-white font-bold text-lg">Join The Finishes & Details Aisle
+                                        </div>
+                                        <p class="text-pink-100 text-sm mt-1">Create stunning spaces that wow homeowners
+                                        </p>
+                                    </div>
+                                    <a href="#for-trades"
+                                        class="bg-white text-pink-600 px-8 py-3 rounded-lg font-black hover:bg-lime hover:text-navy transition shadow-lg inline-flex items-center gap-2 whitespace-nowrap">
+                                        View Plans <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AISLE 6: Maintenance & Specialty -->
+                <div
+                    class="aisle-card bg-gradient-to-r from-green-50/50 via-white to-green-50/50 rounded-2xl p-8 shadow-xl border-2 border-green-300 relative overflow-hidden">
+                    <!-- Premium Background Accent -->
+                    <div class="absolute top-0 right-0 w-64 h-64 opacity-5">
+                        <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=2070&auto=format&fit=crop"
+                            alt="" class="w-full h-full object-cover">
+                    </div>
+
+                    <!-- BID REQUEST BUTTON - Upper Right -->
+                    <a href="#bid-request"
+                        class="bid-request-btn absolute top-4 right-4 z-20 bg-lime text-navy px-4 py-2 rounded-lg font-black text-sm hover:bg-navy hover:text-lime transition shadow-lg inline-flex items-center gap-2">
+                        <i data-lucide="file-text" class="w-4 h-4"></i>
+                        Bid Request
+                    </a>
+
+                    <div class="flex items-start gap-6 relative z-10">
+                        <div
+                            class="w-20 h-20 bg-gradient-to-br from-green-600 to-green-500 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg">
+                            <i data-lucide="settings" class="w-10 h-10 text-white"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-4 flex-wrap">
+                                <h3 class="font-serif text-3xl font-bold text-navy">Maintenance & Specialty Aisle</h3>
+                                <span
+                                    class="bg-gradient-to-r from-green-600 to-green-500 text-white px-4 py-1 rounded-full text-xs font-black uppercase shadow-md">
+                                    SPECIALTY SERVICES
+                                </span>
+                            </div>
+                            <p class="text-gray-700 mb-6 text-lg font-medium">Specialized services for unique ADU
+                                requirements and ongoing maintenance.</p>
+
+                            <div class="grid md:grid-cols-3 gap-4 mb-6">
+                                <div
+                                    class="bg-white p-5 rounded-xl border-2 border-green-200 hover:border-green-500 hover:shadow-lg transition">
+                                    <div class="font-bold text-navy mb-2 flex items-center gap-2">
+                                        <i data-lucide="sun" class="w-5 h-5 text-green-600"></i>
+                                        Solar Installers
+                                    </div>
+                                    <p class="text-sm text-gray-600">Solar panel systems and green energy solutions</p>
+                                </div>
+                                <div
+                                    class="bg-white p-5 rounded-xl border-2 border-green-200 hover:border-green-500 hover:shadow-lg transition">
+                                    <div class="font-bold text-navy mb-2 flex items-center gap-2">
+                                        <i data-lucide="shield" class="w-5 h-5 text-green-600"></i>
+                                        Security Systems
+                                    </div>
+                                    <p class="text-sm text-gray-600">Smart home security and monitoring</p>
+                                </div>
+                                <div
+                                    class="bg-white p-5 rounded-xl border-2 border-green-200 hover:border-green-500 hover:shadow-lg transition">
+                                    <div class="font-bold text-navy mb-2 flex items-center gap-2">
+                                        <i data-lucide="trash-2" class="w-5 h-5 text-green-600"></i>
+                                        Cleaning & Move-In
+                                    </div>
+                                    <p class="text-sm text-gray-600">Post-construction cleaning services</p>
+                                </div>
+                            </div>
+
+                            <!-- Maintenance CTA -->
+                            <div class="bg-gradient-to-r from-green-600 to-green-500 rounded-xl p-6 mt-6">
+                                <div class="flex items-center justify-between flex-wrap gap-4">
+                                    <div>
+                                        <div class="text-white font-black text-sm uppercase tracking-wider mb-2">For
+                                            Specialty Professionals</div>
+                                        <div class="text-white font-bold text-lg">Join The Maintenance & Specialty Aisle
+                                        </div>
+                                        <p class="text-green-100 text-sm mt-1">Offer specialized services to ADU owners
+                                        </p>
+                                    </div>
+                                    <a href="#for-trades"
+                                        class="bg-white text-green-600 px-8 py-3 rounded-lg font-black hover:bg-lime hover:text-navy transition shadow-lg inline-flex items-center gap-2 whitespace-nowrap">
+                                        View Plans <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AISLE 7: The Bank Vault -->
+                <div
+                    class="aisle-card bg-gradient-to-r from-lime/5 via-white to-lime/5 rounded-2xl p-8 shadow-xl border-2 border-lime/30 relative overflow-hidden">
+                    <!-- Premium Background Accent -->
+                    <div class="absolute top-0 right-0 w-64 h-64 opacity-5">
+                        <img src="https://images.unsplash.com/photo-1559526324-4b87b5e36e44?q=80&w=2070&auto=format&fit=crop"
+                            alt="" class="w-full h-full object-cover">
+                    </div>
+
+                    <!-- BID REQUEST BUTTON - Upper Right -->
+                    <a href="#bid-request"
+                        class="bid-request-btn absolute top-4 right-4 z-20 bg-lime text-navy px-4 py-2 rounded-lg font-black text-sm hover:bg-navy hover:text-lime transition shadow-lg inline-flex items-center gap-2">
+                        <i data-lucide="file-text" class="w-4 h-4"></i>
+                        Bid Request
+                    </a>
+
+                    <div class="flex items-start gap-6 relative z-10">
+                        <div
+                            class="w-20 h-20 bg-gradient-to-br from-lime to-lime/80 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg">
+                            <i data-lucide="landmark" class="w-10 h-10 text-navy"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-4 flex-wrap">
+                                <h3 class="font-serif text-3xl font-bold text-navy">The Bank Vault Aisle</h3>
+                                <span
+                                    class="bg-gradient-to-r from-lime to-lime/80 text-navy px-4 py-1 rounded-full text-xs font-black uppercase shadow-md">
+                                    Financing Partners
+                                </span>
+                            </div>
+                            <p class="text-gray-700 mb-6 text-lg font-medium">Connect homeowners with ADU-friendly
+                                financing. Banks and lending partners offering specialized ADU loans and construction
+                                financing.</p>
+
+                            <div class="grid md:grid-cols-3 gap-4 mb-6">
+                                <div
+                                    class="bg-white p-5 rounded-xl border-2 border-lime/20 hover:border-lime hover:shadow-lg transition">
+                                    <div class="font-bold text-navy mb-2 flex items-center gap-2">
+                                        <i data-lucide="building-2" class="w-5 h-5 text-lime"></i>
+                                        ADU-Friendly Banks
+                                    </div>
+                                    <p class="text-sm text-gray-600">Specialized ADU construction loans and refinancing
+                                    </p>
+                                </div>
+                                <div
+                                    class="bg-white p-5 rounded-xl border-2 border-lime/20 hover:border-lime hover:shadow-lg transition">
+                                    <div class="font-bold text-navy mb-2 flex items-center gap-2">
+                                        <i data-lucide="percent" class="w-5 h-5 text-lime"></i>
+                                        Competitive Rates
+                                    </div>
+                                    <p class="text-sm text-gray-600">Compare loan options and get pre-qualified</p>
+                                </div>
+                                <div
+                                    class="bg-white p-5 rounded-xl border-2 border-lime/20 hover:border-lime hover:shadow-lg transition">
+                                    <div class="font-bold text-navy mb-2 flex items-center gap-2">
+                                        <i data-lucide="file-text" class="w-5 h-5 text-lime"></i>
+                                        Fast Approvals
+                                    </div>
+                                    <p class="text-sm text-gray-600">Streamlined process for ADU financing</p>
+                                </div>
+                            </div>
+
+                            <!-- Bank Vault Membership Info -->
+                            <div class="bg-gradient-to-r from-navy to-slate-800 rounded-xl p-6 mt-6">
+                                <div class="flex items-center justify-between flex-wrap gap-4">
+                                    <div>
+                                        <div class="text-lime font-black text-sm uppercase tracking-wider mb-2">For
+                                            Financial Partners</div>
+                                        <div class="text-white font-bold text-lg">Join The Bank Vault Aisle</div>
+                                        <p class="text-gray-300 text-sm mt-1">Three partnership tiers to connect with
+                                            ADU builders</p>
+                                    </div>
+                                    <a href="#for-trades"
+                                        class="bg-lime text-navy px-8 py-3 rounded-lg font-black hover:bg-white transition shadow-lg inline-flex items-center gap-2 whitespace-nowrap">
+                                        View Plans <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AISLE 8: The Courthouse -->
+                <div
+                    class="aisle-card bg-gradient-to-r from-slate-800/5 via-white to-slate-800/5 rounded-2xl p-8 shadow-xl border-2 border-gray-300 relative overflow-hidden">
+                    <!-- Premium Background Accent -->
+                    <div class="absolute top-0 right-0 w-64 h-64 opacity-5">
+                        <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=2070&auto=format&fit=crop"
+                            alt="" class="w-full h-full object-cover">
+                    </div>
+
+                    <!-- BID REQUEST BUTTON - Upper Right -->
+                    <a href="#bid-request"
+                        class="bid-request-btn absolute top-4 right-4 z-20 bg-lime text-navy px-4 py-2 rounded-lg font-black text-sm hover:bg-navy hover:text-lime transition shadow-lg inline-flex items-center gap-2">
+                        <i data-lucide="file-text" class="w-4 h-4"></i>
+                        Bid Request
+                    </a>
+
+                    <div class="flex items-start gap-6 relative z-10">
+                        <div
+                            class="w-20 h-20 bg-gradient-to-br from-gray-800 to-gray-700 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg">
+                            <i data-lucide="scale" class="w-10 h-10 text-lime"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-4 flex-wrap">
+                                <h3 class="font-serif text-3xl font-bold text-navy">The Courthouse Aisle</h3>
+                                <span
+                                    class="bg-gradient-to-r from-gray-800 to-gray-700 text-lime px-4 py-1 rounded-full text-xs font-black uppercase shadow-md">
+                                    Legal Counsel
+                                </span>
+                            </div>
+                            <p class="text-gray-700 mb-6 text-lg font-medium">Expert legal guidance for ADU projects.
+                                Attorneys and legal advisors specializing in real estate, zoning, permits, and
+                                construction law.</p>
+
+                            <div class="grid md:grid-cols-4 gap-4 mb-6">
+                                <div
+                                    class="bg-white p-5 rounded-xl border-2 border-gray-300 hover:border-navy hover:shadow-lg transition">
+                                    <div class="font-bold text-navy mb-2 flex items-center gap-2">
+                                        <i data-lucide="file-text" class="w-5 h-5 text-gray-700"></i>
+                                        Real Estate Attorneys
+                                    </div>
+                                    <p class="text-sm text-gray-600">Property rights, easements, and title issues</p>
+                                </div>
+                                <div
+                                    class="bg-white p-5 rounded-xl border-2 border-gray-300 hover:border-navy hover:shadow-lg transition">
+                                    <div class="font-bold text-navy mb-2 flex items-center gap-2">
+                                        <i data-lucide="map" class="w-5 h-5 text-gray-700"></i>
+                                        Zoning & Permit Specialists
+                                    </div>
+                                    <p class="text-sm text-gray-600">Navigate complex zoning laws and permits</p>
+                                </div>
+                                <div
+                                    class="bg-white p-5 rounded-xl border-2 border-gray-300 hover:border-navy hover:shadow-lg transition">
+                                    <div class="font-bold text-navy mb-2 flex items-center gap-2">
+                                        <i data-lucide="briefcase" class="w-5 h-5 text-gray-700"></i>
+                                        Construction Law
+                                    </div>
+                                    <p class="text-sm text-gray-600">Contracts, disputes, and compliance</p>
+                                </div>
+                                <div
+                                    class="bg-white p-5 rounded-xl border-2 border-gray-300 hover:border-navy hover:shadow-lg transition">
+                                    <div class="font-bold text-navy mb-2 flex items-center gap-2">
+                                        <i data-lucide="shield" class="w-5 h-5 text-gray-700"></i>
+                                        Insurance Specialists
+                                    </div>
+                                    <p class="text-sm text-gray-600">Builder's risk, liability, and property coverage
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Courthouse Membership Info -->
+                            <div class="bg-gradient-to-r from-gray-800 to-slate-700 rounded-xl p-6 mt-6">
+                                <div class="flex items-center justify-between flex-wrap gap-4">
+                                    <div>
+                                        <div class="text-lime font-black text-sm uppercase tracking-wider mb-2">For
+                                            Legal & Insurance Professionals</div>
+                                        <div class="text-white font-bold text-lg">Join The Courthouse Aisle</div>
+                                        <p class="text-gray-300 text-sm mt-1">Connect with homeowners needing legal and
+                                            insurance guidance</p>
+                                    </div>
+                                    <a href="#for-trades"
+                                        class="bg-lime text-navy px-8 py-3 rounded-lg font-black hover:bg-white transition shadow-lg inline-flex items-center gap-2 whitespace-nowrap">
+                                        View Plans <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AISLE 9: Real Estate Professionals -->
+                <div
+                    class="aisle-card bg-gradient-to-r from-blue-50/50 via-white to-blue-50/50 rounded-2xl p-8 shadow-xl border-2 border-blue-200 relative overflow-hidden">
+                    <!-- Premium Background Accent -->
+                    <div class="absolute top-0 right-0 w-64 h-64 opacity-5">
+                        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=2073&auto=format&fit=crop"
+                            alt="" class="w-full h-full object-cover">
+                    </div>
+
+                    <!-- BID REQUEST BUTTON - Upper Right -->
+                    <a href="#bid-request"
+                        class="bid-request-btn absolute top-4 right-4 z-20 bg-lime text-navy px-4 py-2 rounded-lg font-black text-sm hover:bg-navy hover:text-lime transition shadow-lg inline-flex items-center gap-2">
+                        <i data-lucide="file-text" class="w-4 h-4"></i>
+                        Bid Request
+                    </a>
+
+                    <div class="flex items-start gap-6 relative z-10">
+                        <div
+                            class="w-20 h-20 bg-gradient-to-br from-blue-600 to-blue-500 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg">
+                            <i data-lucide="trending-up" class="w-10 h-10 text-white"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-4 flex-wrap">
+                                <h3 class="font-serif text-3xl font-bold text-navy">Real Estate Professionals Aisle</h3>
+                                <span
+                                    class="bg-gradient-to-r from-blue-600 to-blue-500 text-white px-4 py-1 rounded-full text-xs font-black uppercase shadow-md">
+                                    Investment Experts
+                                </span>
+                            </div>
+                            <p class="text-gray-700 mb-6 text-lg font-medium">Expert guidance on ADU investments, rental
+                                strategies, and ROI maximization. Connect homeowners with real estate professionals
+                                specializing in ADU value and income potential.</p>
+
+                            <div class="grid md:grid-cols-3 gap-4 mb-6">
+                                <div
+                                    class="bg-white p-5 rounded-xl border-2 border-blue-200 hover:border-blue-500 hover:shadow-lg transition">
+                                    <div class="font-bold text-navy mb-2 flex items-center gap-2">
+                                        <i data-lucide="dollar-sign" class="w-5 h-5 text-blue-600"></i>
+                                        ROI Analysis
+                                    </div>
+                                    <p class="text-sm text-gray-600">Calculate returns and rental income potential</p>
+                                </div>
+                                <div
+                                    class="bg-white p-5 rounded-xl border-2 border-blue-200 hover:border-blue-500 hover:shadow-lg transition">
+                                    <div class="font-bold text-navy mb-2 flex items-center gap-2">
+                                        <i data-lucide="home" class="w-5 h-5 text-blue-600"></i>
+                                        Property Valuation
+                                    </div>
+                                    <p class="text-sm text-gray-600">Understand how ADUs increase home equity</p>
+                                </div>
+                                <div
+                                    class="bg-white p-5 rounded-xl border-2 border-blue-200 hover:border-blue-500 hover:shadow-lg transition">
+                                    <div class="font-bold text-navy mb-2 flex items-center gap-2">
+                                        <i data-lucide="users" class="w-5 h-5 text-blue-600"></i>
+                                        Rental Strategies
+                                    </div>
+                                    <p class="text-sm text-gray-600">Expert advice on tenant management and pricing</p>
+                                </div>
+                            </div>
+
+                            <!-- Real Estate Professionals Membership Info -->
+                            <div class="bg-gradient-to-r from-blue-600 to-blue-500 rounded-xl p-6 mt-6">
+                                <div class="flex items-center justify-between flex-wrap gap-4">
+                                    <div>
+                                        <div class="text-white font-black text-sm uppercase tracking-wider mb-2">For
+                                            Real Estate Professionals</div>
+                                        <div class="text-white font-bold text-lg">Join The Real Estate Professionals
+                                            Aisle</div>
+                                        <p class="text-blue-100 text-sm mt-1">Help homeowners maximize their ADU
+                                            investment</p>
+                                    </div>
+                                    <a href="#for-trades"
+                                        class="bg-white text-blue-600 px-8 py-3 rounded-lg font-black hover:bg-lime hover:text-navy transition shadow-lg inline-flex items-center gap-2 whitespace-nowrap">
+                                        View Plans <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AISLE 10: Materials & Supplies - LIGHT GRAY BACKGROUND (NEW) -->
+                <div id="materials-supplies-aisle"
+                    class="aisle-card bg-gradient-to-r from-gray-100 via-gray-50 to-gray-100 rounded-2xl p-8 shadow-xl border-2 border-gray-300 relative overflow-hidden">
+                    <!-- Background Image Accent -->
+                    <div class="absolute top-0 right-0 w-72 h-72 opacity-5">
+                        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=2076&auto=format&fit=crop"
+                            alt="" class="w-full h-full object-cover">
+                    </div>
+
+                    <!-- Decorative Elements -->
+                    <div class="absolute top-4 right-20 w-16 h-16 border-4 border-gray-300/50 rounded-full"></div>
+                    <div class="absolute bottom-8 right-12 w-8 h-8 bg-gray-300/30 rounded-lg rotate-45"></div>
+
+                    <!-- BID REQUEST BUTTON - Upper Right -->
+                    <a href="#bid-request"
+                        class="bid-request-btn absolute top-4 right-4 z-20 bg-lime text-navy px-4 py-2 rounded-lg font-black text-sm hover:bg-navy hover:text-lime transition shadow-lg inline-flex items-center gap-2">
+                        <i data-lucide="file-text" class="w-4 h-4"></i>
+                        Bid Request
+                    </a>
+
+                    <div class="flex items-start gap-6 relative z-10">
+                        <div
+                            class="w-20 h-20 bg-gradient-to-br from-gray-700 to-gray-800 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg">
+                            <i data-lucide="package" class="w-10 h-10 text-lime"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-4 flex-wrap">
+                                <h3 class="font-serif text-3xl font-bold text-navy">Materials & Supplies Aisle</h3>
+                                <span
+                                    class="bg-gradient-to-r from-gray-700 to-gray-800 text-lime px-4 py-1.5 rounded-full text-xs font-black uppercase shadow-md tracking-wide">
+                                    Building Essentials
+                                </span>
+                            </div>
+                            <p class="text-gray-700 mb-6 text-lg font-medium">
+                                Quality materials at competitive prices for every ADU build phase. Connect with trusted
+                                suppliers offering lumber, hardware, fixtures, and specialty items – all vetted for ADU
+                                construction excellence.
+                            </p>
+
+                            <div class="grid md:grid-cols-4 gap-4 mb-6">
+                                <div
+                                    class="bg-white p-5 rounded-xl border-2 border-gray-200 hover:border-navy hover:shadow-lg transition group">
+                                    <div class="font-bold text-navy mb-2 flex items-center gap-2">
+                                        <i data-lucide="hard-hat" class="w-5 h-5 text-gray-700"></i>
+                                        Lumber & Framing
+                                    </div>
+                                    <p class="text-sm text-gray-600">Premium lumber, engineered wood, and structural
+                                        materials</p>
+                                </div>
+                                <div
+                                    class="bg-white p-5 rounded-xl border-2 border-gray-200 hover:border-navy hover:shadow-lg transition group">
+                                    <div class="font-bold text-navy mb-2 flex items-center gap-2">
+                                        <i data-lucide="wrench" class="w-5 h-5 text-gray-700"></i>
+                                        Hardware & Fasteners
+                                    </div>
+                                    <p class="text-sm text-gray-600">Screws, nails, brackets, and connectors for every
+                                        phase</p>
+                                </div>
+                                <div
+                                    class="bg-white p-5 rounded-xl border-2 border-gray-200 hover:border-navy hover:shadow-lg transition group">
+                                    <div class="font-bold text-navy mb-2 flex items-center gap-2">
+                                        <i data-lucide="lamp" class="w-5 h-5 text-gray-700"></i>
+                                        Fixtures & Finishes
+                                    </div>
+                                    <p class="text-sm text-gray-600">Lighting, plumbing fixtures, and interior finishes
+                                    </p>
+                                </div>
+                                <div
+                                    class="bg-white p-5 rounded-xl border-2 border-gray-200 hover:border-navy hover:shadow-lg transition group">
+                                    <div class="font-bold text-navy mb-2 flex items-center gap-2">
+                                        <i data-lucide="shield-check" class="w-5 h-5 text-gray-700"></i>
+                                        Insulation & Energy
+                                    </div>
+                                    <p class="text-sm text-gray-600">Energy-efficient insulation and green building
+                                        materials</p>
+                                </div>
+                            </div>
+
+                            <!-- Value Props -->
+                            <div class="flex flex-wrap gap-3 mb-6">
+                                <div
+                                    class="flex items-center gap-2 bg-white px-4 py-2 rounded-full text-sm border border-gray-200">
+                                    <i data-lucide="truck" class="w-4 h-4 text-gray-700"></i>
+                                    <span class="font-semibold text-navy">Delivery Available</span>
+                                </div>
+                                <div
+                                    class="flex items-center gap-2 bg-white px-4 py-2 rounded-full text-sm border border-gray-200">
+                                    <i data-lucide="percent" class="w-4 h-4 text-gray-700"></i>
+                                    <span class="font-semibold text-navy">Trade Discounts</span>
+                                </div>
+                                <div
+                                    class="flex items-center gap-2 bg-white px-4 py-2 rounded-full text-sm border border-gray-200">
+                                    <i data-lucide="clock" class="w-4 h-4 text-gray-700"></i>
+                                    <span class="font-semibold text-navy">Quick Ship Options</span>
+                                </div>
+                                <div
+                                    class="flex items-center gap-2 bg-white px-4 py-2 rounded-full text-sm border border-gray-200">
+                                    <i data-lucide="award" class="w-4 h-4 text-gray-700"></i>
+                                    <span class="font-semibold text-navy">Quality Guaranteed</span>
+                                </div>
+                            </div>
+
+                            <!-- Materials & Supplies Membership CTA -->
+                            <div
+                                class="bg-gradient-to-r from-gray-800 to-gray-700 rounded-xl p-6 mt-6 relative overflow-hidden">
+                                <div
+                                    class="absolute top-0 right-0 w-32 h-32 bg-lime/10 rounded-full -translate-y-1/2 translate-x-1/2">
+                                </div>
+                                <div class="flex items-center justify-between flex-wrap gap-4 relative z-10">
+                                    <div>
+                                        <div
+                                            class="text-lime font-black text-sm uppercase tracking-wider mb-2 flex items-center gap-2">
+                                            <i data-lucide="store" class="w-4 h-4"></i>
+                                            For Material Suppliers
+                                        </div>
+                                        <div class="text-white font-bold text-lg">Join The Materials & Supplies Aisle
+                                        </div>
+                                        <p class="text-gray-300 text-sm mt-1">Reach thousands of ADU builders and
+                                            homeowners</p>
+                                    </div>
+                                    <a href="#for-trades"
+                                        class="bg-lime text-navy px-8 py-3 rounded-lg font-black hover:bg-white transition shadow-lg inline-flex items-center gap-2 whitespace-nowrap">
+                                        View Plans <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- === FOR TRADES SECTION (UPDATED) === -->
+    <section id="for-trades" class="construction-bg py-24 relative">
+        <!-- Decorative elements -->
+        <div class="absolute top-20 left-10 w-32 h-32 border-2 border-lime/20 rounded-full"></div>
+        <div class="absolute bottom-20 right-10 w-24 h-24 border-2 border-lime/20 rotate-45"></div>
+
+        <div class="max-w-7xl mx-auto px-4 relative z-10">
+            <div class="text-center mb-16">
+                <div
+                    class="inline-block bg-lime text-navy px-5 py-2 rounded-full font-bold text-xs uppercase tracking-wider mb-4">
+                    For Trades & Builders
+                </div>
+                <h2 class="font-serif text-4xl md:text-6xl font-bold text-white mb-6">
+                    Grow Your Business<br />
+                    <span class="text-lime">With The ADU Exchange</span>
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto mb-8">
+                    Join New England's premier ADU marketplace. Get direct access to homeowners ready to build, expand
+                    your service reach, and connect with fellow trades.
+                </p>
+
+                <!-- PRIMARY JOIN CTA BUTTON -->
+                <a href="https://university.theaduexchange.com/products/courses/the-adu-exchange-building-adus-in-new-england"
+                    class="inline-flex items-center gap-3 bg-lime text-navy px-10 py-5 rounded-xl font-black text-xl hover:bg-white transition shadow-2xl uppercase tracking-wide">
+                    <i data-lucide="users" class="w-7 h-7"></i>
+                    Take the Free Course Today
+                    <i data-lucide="arrow-right" class="w-6 h-6"></i>
+                </a>
+            </div>
+
+            <!-- Benefits Grid - ROW 1 -->
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <!-- Benefit 1: Direct Access to ADU Builders -->
+                <div
+                    class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 relative overflow-hidden hover:border-lime/50 transition">
+                    <div class="absolute top-0 right-0 w-48 h-48 opacity-5">
+                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2070&auto=format&fit=crop"
+                            alt="" class="w-full h-full object-cover">
+                    </div>
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 bg-lime rounded-2xl flex items-center justify-center mb-6">
+                            <i data-lucide="phone-call" class="w-8 h-8 text-navy"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-white mb-4">Direct Builder Access</h3>
+                        <p class="text-gray-300 mb-4">Connect directly with homeowners actively exploring ADU projects.
+                            No middlemen – just real inquiries from curious builders ready to talk.</p>
+                        <ul class="space-y-2 text-sm text-gray-400">
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-lime"></i>
+                                Real-time lead notifications
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-lime"></i>
+                                Direct contact information
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Benefit 2: Build Your Reputation -->
+                <div
+                    class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 relative overflow-hidden hover:border-lime/50 transition">
+                    <div class="absolute top-0 right-0 w-48 h-48 opacity-5">
+                        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?q=80&w=2070&auto=format&fit=crop"
+                            alt="" class="w-full h-full object-cover">
+                    </div>
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 bg-lime rounded-2xl flex items-center justify-center mb-6">
+                            <i data-lucide="star" class="w-8 h-8 text-navy"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-white mb-4">Build Your Reputation</h3>
+                        <p class="text-gray-300 mb-4">Showcase your work, collect reviews, and establish yourself as the
+                            go-to ADU expert in your trade across New England.</p>
+                        <ul class="space-y-2 text-sm text-gray-400">
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-lime"></i>
+                                Professional profile & portfolio
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-lime"></i>
+                                Verified customer reviews
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Benefit 3: Multi-Service Exposure -->
+                <div
+                    class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 relative overflow-hidden hover:border-lime/50 transition">
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 bg-lime rounded-2xl flex items-center justify-center mb-6">
+                            <i data-lucide="layers" class="w-8 h-8 text-navy"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-white mb-4">Multi-Service Exposure</h3>
+                        <p class="text-gray-300 mb-4">List across multiple aisles if you offer more than one trade.
+                            Electrician AND solar installer? Get seen in both categories.</p>
+                        <ul class="space-y-2 text-sm text-gray-400">
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-lime"></i>
+                                Multiple aisle listings
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-lime"></i>
+                                Broader project reach
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Benefits Grid - ROW 2 -->
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <!-- Benefit 4: Trade-to-Trade Networking -->
+                <div
+                    class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 hover:border-lime/50 transition">
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 bg-lime rounded-2xl flex items-center justify-center mb-6">
+                            <i data-lucide="handshake" class="w-8 h-8 text-navy"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-white mb-4">Trade Networking</h3>
+                        <p class="text-gray-300 mb-4">Connect with other trades and GCs on the platform. Need a plumber
+                            for your framing job? Find trusted partners right here.</p>
+                        <ul class="space-y-2 text-sm text-gray-400">
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-lime"></i>
+                                Trade-to-trade referrals
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-lime"></i>
+                                Build your crew network
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Benefit 5: ADU Education & Resources -->
+                <div
+                    class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 hover:border-lime/50 transition">
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 bg-lime rounded-2xl flex items-center justify-center mb-6">
+                            <i data-lucide="book-open" class="w-8 h-8 text-navy"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-white mb-4">ADU Education</h3>
+                        <p class="text-gray-300 mb-4">Access ADU-specific resources, local code guides, and best
+                            practices. Stay informed on what makes ADU projects unique.</p>
+                        <ul class="space-y-2 text-sm text-gray-400">
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-lime"></i>
+                                Local zoning & code info
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-lime"></i>
+                                ADU project best practices
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Benefit 6: Flexible & Affordable -->
+                <div
+                    class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 hover:border-lime/50 transition">
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 bg-lime rounded-2xl flex items-center justify-center mb-6">
+                            <i data-lucide="dollar-sign" class="w-8 h-8 text-navy"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-white mb-4">Affordable Plans</h3>
+                        <p class="text-gray-300 mb-4">Membership tiers that fit your business – whether you're just
+                            starting out or ready to dominate the ADU market.</p>
+                        <ul class="space-y-2 text-sm text-gray-400">
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-lime"></i>
+                                Plans starting at $49/mo
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-lime"></i>
+                                Upgrade anytime
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Benefits Strip -->
+            <div class="grid md:grid-cols-4 gap-6 mb-16">
+                <div
+                    class="bg-white/5 backdrop-blur-sm rounded-xl p-6 border border-white/10 text-center hover:border-lime/50 transition">
+                    <i data-lucide="badge-check" class="w-10 h-10 text-lime mx-auto mb-3"></i>
+                    <div class="font-bold text-white mb-1">Verified Badge</div>
+                    <p class="text-gray-400 text-sm">Build instant trust</p>
+                </div>
+                <div
+                    class="bg-white/5 backdrop-blur-sm rounded-xl p-6 border border-white/10 text-center hover:border-lime/50 transition">
+                    <i data-lucide="map-pin" class="w-10 h-10 text-lime mx-auto mb-3"></i>
+                    <div class="font-bold text-white mb-1">Local Focus</div>
+                    <p class="text-gray-400 text-sm">New England territory</p>
+                </div>
+                <div
+                    class="bg-white/5 backdrop-blur-sm rounded-xl p-6 border border-white/10 text-center hover:border-lime/50 transition">
+                    <i data-lucide="zap" class="w-10 h-10 text-lime mx-auto mb-3"></i>
+                    <div class="font-bold text-white mb-1">Fast Setup</div>
+                    <p class="text-gray-400 text-sm">Live in minutes</p>
+                </div>
+                <div
+                    class="bg-white/5 backdrop-blur-sm rounded-xl p-6 border border-white/10 text-center hover:border-lime/50 transition">
+                    <i data-lucide="message-circle" class="w-10 h-10 text-lime mx-auto mb-3"></i>
+                    <div class="font-bold text-white mb-1">Direct Support</div>
+                    <p class="text-gray-400 text-sm">Real humans, real help</p>
+                </div>
+            </div>
+
+            <!-- Why Join Banner -->
+            <div class="bg-lime/10 border border-lime/30 rounded-2xl p-8 mb-12">
+                <div class="text-center mb-6">
+                    <h3 class="font-serif text-2xl font-bold text-white mb-2">Why Trades Choose The ADU Exchange</h3>
+                    <p class="text-gray-400">The only platform built specifically for the ADU market</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8 text-center">
+                    <div>
+                        <div class="font-serif text-4xl font-black text-lime mb-2">100%</div>
+                        <div class="text-white font-medium">ADU Focused</div>
+                        <p class="text-gray-400 text-sm mt-1">Not general contracting – just ADUs</p>
+                    </div>
+                    <div>
+                        <div class="font-serif text-4xl font-black text-lime mb-2">6</div>
+                        <div class="text-white font-medium">States Covered</div>
+                        <p class="text-gray-400 text-sm mt-1">All of New England</p>
+                    </div>
+                    <div>
+                        <div class="font-serif text-4xl font-black text-lime mb-2">Direct</div>
+                        <div class="text-white font-medium">Contact Model</div>
+                        <p class="text-gray-400 text-sm mt-1">You talk to customers, not us</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Secondary CTA -->
+            <div class="text-center">
+                <p class="text-gray-400 mb-6">Check out our free course on building ADUs in New England</p>
+                <a href="https://university.theaduexchange.com/products/courses/the-adu-exchange-building-adus-in-new-england"
+                    class="inline-flex items-center gap-3 bg-white text-navy px-12 py-5 rounded-xl font-black text-xl hover:bg-lime transition shadow-2xl">
+                    <i data-lucide="rocket" class="w-6 h-6"></i>
+                    Building ADUs in New England
+                    <i data-lucide="arrow-right" class="w-6 h-6"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- === MASTER BUILDER PROGRAM === -->
+    <section id="master-builder"
+        class="py-32 bg-gradient-to-br from-navy via-slate-900 to-navy relative overflow-hidden">
+        <!-- Premium Background Image -->
+        <div class="absolute inset-0 opacity-10">
+            <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=2531&auto=format&fit=crop" alt=""
+                class="w-full h-full object-cover">
+        </div>
+        <!-- Animated Background Elements -->
+        <div class="absolute inset-0 dot-pattern opacity-10"></div>
+        <div class="absolute top-0 left-0 w-96 h-96 bg-lime/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-lime/10 rounded-full blur-3xl"></div>
+
+        <div class="max-w-6xl mx-auto px-4 relative z-10">
+            <!-- Premium Badge -->
+            <div class="text-center mb-12">
+                <div
+                    class="inline-flex items-center gap-3 bg-lime text-navy px-8 py-4 rounded-full font-black text-sm uppercase tracking-wider mb-8 shadow-2xl">
+                    <i data-lucide="crown" class="w-6 h-6"></i>
+                    Elite Program
+                    <i data-lucide="crown" class="w-6 h-6"></i>
+                </div>
+            </div>
+
+            <!-- Main Heading -->
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-5xl md:text-7xl font-black text-white mb-6 leading-tight">
+                    The ADU Exchange<br />
+                    <span class="text-lime">Master Certified GC</span>
+                </h2>
+                <p class="text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+                    The ultimate partnership for elite general contractors. Become the exclusive builder when homeowners
+                    choose the full-service solution.
+                </p>
+            </div>
+
+            <!-- Premium Visual Feature -->
+            <div class="mb-16 relative rounded-3xl overflow-hidden shadow-2xl max-w-4xl mx-auto">
+                <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=2070&auto=format&fit=crop"
+                    alt="Elite general contractor on premium ADU project" class="w-full h-96 object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/50 to-transparent flex items-end">
+                    <div class="p-8 w-full">
+                        <div class="bg-lime/90 backdrop-blur-sm rounded-xl p-6 inline-block">
+                            <div class="font-black text-navy text-2xl mb-2">Join The Elite</div>
+                            <div class="text-navy font-bold">Limited to one contractor per region</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Value Proposition Grid -->
+            <div class="grid md:grid-cols-2 gap-8 mb-16">
+                <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-10 border border-lime/30">
+                    <div class="w-20 h-20 bg-lime rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="star" class="w-10 h-10 text-navy"></i>
+                    </div>
+                    <h3 class="font-serif text-3xl font-bold text-white mb-4">Exclusive Builder Status</h3>
+                    <p class="text-gray-300 text-lg leading-relaxed mb-6">
+                        When homeowners click "The ADU Exchange Master Builder," they're connected directly to YOU. No
+                        bidding wars, no competition – you're the exclusive partner.
+                    </p>
+                    <ul class="space-y-3 text-gray-300">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-lime flex-shrink-0 mt-1"></i>
+                            <span>Featured on homepage and trades portal</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-lime flex-shrink-0 mt-1"></i>
+                            <span>Direct referrals from The ADU Exchange team</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-lime flex-shrink-0 mt-1"></i>
+                            <span>Branded marketing materials provided</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-10 border border-lime/30">
+                    <div class="w-20 h-20 bg-lime rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="trending-up" class="w-10 h-10 text-navy"></i>
+                    </div>
+                    <h3 class="font-serif text-3xl font-bold text-white mb-4">Revenue Share Partnership</h3>
+                    <p class="text-gray-300 text-lg leading-relaxed mb-6">
+                        In addition to your monthly fee, you pay a percentage of each build to The ADU Exchange. We're
+                        invested in your success – the more you build, the more we both win.
+                    </p>
+                    <ul class="space-y-3 text-gray-300">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-lime flex-shrink-0 mt-1"></i>
+                            <span>Transparent, fair revenue share model</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-lime flex-shrink-0 mt-1"></i>
+                            <span>High-value project pipeline</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-lime flex-shrink-0 mt-1"></i>
+                            <span>No fees until project starts</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- What's Included -->
+            <div class="bg-white rounded-3xl p-12 shadow-2xl mb-16">
+                <h3 class="font-serif text-4xl font-bold text-navy mb-8 text-center">What's Included</h3>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div>
+                        <div class="bg-lime/10 rounded-xl p-6 mb-4">
+                            <i data-lucide="award" class="w-12 h-12 text-navy mb-4"></i>
+                            <h4 class="font-bold text-navy text-xl mb-2">Premium Branding</h4>
+                            <p class="text-gray-600">Your company featured as "Master Builder" with exclusive badge and
+                                priority placement.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="bg-lime/10 rounded-xl p-6 mb-4">
+                            <i data-lucide="users" class="w-12 h-12 text-navy mb-4"></i>
+                            <h4 class="font-bold text-navy text-xl mb-2">Exclusive Leads</h4>
+                            <p class="text-gray-600">Direct referrals from homeowners clicking "Master Builder" – no
+                                competition.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="bg-lime/10 rounded-xl p-6 mb-4">
+                            <i data-lucide="headphones" class="w-12 h-12 text-navy mb-4"></i>
+                            <h4 class="font-bold text-navy text-xl mb-2">Dedicated Support</h4>
+                            <p class="text-gray-600">Priority support and dedicated account manager for your
+                                partnership.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="text-center">
+                <a href="https://theaduexchange.com/adu-exchange-GC-partner-sign-up.html"
+                    class="inline-flex items-center gap-3 bg-lime text-navy px-12 py-5 rounded-xl font-black text-xl hover:bg-white transition shadow-2xl">
+                    <i data-lucide="crown" class="w-6 h-6"></i>
+                    Apply for Master Builder Status
+                    <i data-lucide="arrow-right" class="w-6 h-6"></i>
+                </a>
+                <p class="text-gray-400 mt-4 text-sm">Limited availability – one contractor per region</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- === PORTFOLIO / BEFORE & AFTER === -->
+    <!--
+    <section id="portfolio" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <div
+                    class="inline-block bg-lime text-navy px-6 py-2 rounded-full font-black text-sm uppercase tracking-wider mb-4">
+                    Portfolio Showcase
+                </div>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-navy mb-6">ADU Transformations</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    See the incredible work our verified trades have completed across New England.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!- - Transformation 1 - ->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-2xl hover-card">
+                    <div class="grid grid-cols-2 h-64">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=2070&auto=format&fit=crop"
+                                alt="Empty backyard lot" class="w-full h-full object-cover">
+                            <div
+                                class="absolute top-4 left-4 bg-navy/90 text-white px-3 py-1 rounded-full text-xs font-bold">
+                                BEFORE
+                            </div>
+                        </div>
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=2075&auto=format&fit=crop"
+                                alt="Completed modern ADU" class="w-full h-full object-cover">
+                            <div
+                                class="absolute top-4 right-4 bg-lime text-navy px-3 py-1 rounded-full text-xs font-bold">
+                                AFTER
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-2xl font-bold text-navy mb-2">Modern Detached ADU</h3>
+                        <p class="text-gray-600 mb-4">Complete backyard transformation into a 650 sq ft rental unit.</p>
+                        <div class="flex items-center gap-4 text-sm">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-lime"></i>
+                                <span class="text-gray-600">Providence, RI</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="calendar" class="w-4 h-4 text-lime"></i>
+                                <span class="text-gray-600">4 months</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!- - Transformation 2 - ->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-2xl hover-card">
+                    <div class="grid grid-cols-2 h-64">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?q=80&w=2070&auto=format&fit=crop"
+                                alt="Old garage structure" class="w-full h-full object-cover">
+                            <div
+                                class="absolute top-4 left-4 bg-navy/90 text-white px-3 py-1 rounded-full text-xs font-bold">
+                                BEFORE
+                            </div>
+                        </div>
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=2053&auto=format&fit=crop"
+                                alt="Converted ADU living space" class="w-full h-full object-cover">
+                            <div
+                                class="absolute top-4 right-4 bg-lime text-navy px-3 py-1 rounded-full text-xs font-bold">
+                                AFTER
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-2xl font-bold text-navy mb-2">Garage Conversion ADU</h3>
+                        <p class="text-gray-600 mb-4">Transformed a dated garage into a beautiful 800 sq ft home.</p>
+                        <div class="flex items-center gap-4 text-sm">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-lime"></i>
+                                <span class="text-gray-600">Swansea, MA</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="calendar" class="w-4 h-4 text-lime"></i>
+                                <span class="text-gray-600">3 months</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="#portfolio"
+                    class="inline-flex items-center gap-3 bg-lime text-navy px-8 py-4 rounded-xl font-black hover:bg-white transition shadow-xl">
+                    View Full Portfolio <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+    -->
+
+    <!-- === FINAL CTA === -->
+    <section class="py-24 bg-navy relative overflow-hidden">
+        <div class="absolute inset-0 dot-pattern opacity-10"></div>
+
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <h2 class="font-serif text-4xl md:text-5xl font-bold text-white mb-6">Ready to Get Started?</h2>
+            <p class="text-xl text-gray-300 mb-12 max-w-2xl mx-auto">
+                Join New England's fastest-growing ADU marketplace today. Whether you're building or bidding, we're here
+                to help.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-6 justify-center items-center mb-8">
+                <a href="#signup-homeowner"
+                    class="bg-white text-navy px-12 py-5 rounded-xl font-black text-xl hover:bg-lime transition shadow-2xl inline-flex items-center gap-3">
+                    Post a Project -Coming Soon- <i data-lucide="arrow-right" class="w-6 h-6"></i>
+                </a>
+                <a href="https://theaduexchange.com/adu-exchange-trade-partner-sign-up.html"
+                    class="bg-lime text-navy px-12 py-5 rounded-xl font-black text-xl hover:bg-white transition shadow-2xl inline-flex items-center gap-3">
+                    Join as a Trade <i data-lucide="arrow-right" class="w-6 h-6"></i>
+                </a>
+            </div>
+
+            <!-- Enrollment Form Copy (Adapted) -->
+            <div class="mt-12 bg-white rounded-3xl p-8 md:p-10 shadow-2xl max-w-2xl mx-auto border-4 border-lime/50">
+                <div class="text-center mb-8">
+                    <div class="text-navy font-black text-lg mb-2">
+                        Join Our Mailing List
+                    </div>
+                    <div class="text-gray-500">
+                        We Will Never Overload Your Inbox
+                    </div>
+                </div>
+                <script type="text/javascript">
+                    var submitted = false;
+                </script>
+                <iframe id="hidden_iframe" name="hidden_iframe" onload="if(submitted) {window.location.reload();}"
+                    style="display:none;">
+                </iframe>
+                <form
+                    action="https://docs.google.com/forms/d/e/1FAIpQLSeVi8BNeyxDa6330hndemYTM2oyevMemFDaYHouIJ46aSDsZg/formResponse"
+                    class="space-y-4" method="post"
+                    onsubmit="submitted=true; alert('Thank you! Your enrollment request has been received.');"
+                    target="hidden_iframe">
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-left text-sm font-bold text-navy mb-2">
+                                First Name
+                            </label>
+                            <input
+                                class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-lime focus:outline-none transition"
+                                name="entry.30533771" placeholder="John" required="" type="text" />
+                        </div>
+                        <div>
+                            <label class="block text-left text-sm font-bold text-navy mb-2">
+                                Last Name
+                            </label>
+                            <input
+                                class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-lime focus:outline-none transition"
+                                name="entry.1166665149" placeholder="Smith" required="" type="text" />
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-left text-sm font-bold text-navy mb-2">
+                            Email
+                        </label>
+                        <input
+                            class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-lime focus:outline-none transition"
+                            name="entry.1568350123" placeholder="john@company.com" required="" type="email" />
+                    </div>
+                    <div>
+                        <label class="block text-left text-sm font-bold text-navy mb-2">
+                            Phone
+                        </label>
+                        <input
+                            class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-lime focus:outline-none transition"
+                            name="entry.2006686724" placeholder="" type="tel" />
+                    </div>
+                    <div>
+                        <label class="block text-left text-sm font-bold text-navy mb-2">
+                            Company Name
+                        </label>
+                        <input
+                            class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-lime focus:outline-none transition"
+                            name="entry.355243693" placeholder="Your Company Name" type="text" />
+                    </div>
+                    <div>
+                        <label class="block text-left text-sm font-bold text-navy mb-2">
+                            State Licensed In
+                        </label>
+                        <select
+                            class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-lime focus:outline-none transition"
+                            name="entry.1286098326">
+                            <option value="Massachusetts">
+                                Massachusetts
+                            </option>
+                            <option value="Rhode Island">
+                                Rhode Island
+                            </option>
+                            <option value="Vermont">
+                                Vermont
+                            </option>
+                            <option value="New Hampshire">
+                                New Hampshire
+                            </option>
+                            <option value="Maine">
+                                Maine
+                            </option>
+                            <option value="Connecticut">
+                                Connecticut
+                            </option>
+                        </select>
+                    </div>
+                    <button
+                        class="w-full bg-lime text-navy py-4 rounded-xl font-black text-lg hover:bg-white hover:text-navy transition shadow-lg inline-flex items-center justify-center gap-3 group"
+                        type="submit">
+                        <i class="w-6 h-6" data-lucide="check-circle">
+                        </i>
+                        JOIN NOW
+                        <i class="w-5 h-5 group-hover:translate-x-2 transition-transform" data-lucide="arrow-right">
+                        </i>
+                    </button>
+                </form>
+                <div class="mt-6 flex items-center justify-center gap-6 text-sm text-gray-500">
+                    <span class="flex items-center gap-1">
+                        <i class="w-4 h-4 text-lime" data-lucide="shield-check">
+                        </i>
+                        Secure
+                    </span>
+                    <span class="flex items-center gap-1">
+                        <i class="w-4 h-4 text-lime" data-lucide="zap">
+                        </i>
+                        Verified
+                    </span>
+                    <span class="flex items-center gap-1">
+                        <i class="w-4 h-4 text-lime" data-lucide="users">
+                        </i>
+                        Direct Access
+                    </span>
+                </div>
+            </div>
+
+            <div class="mt-12 flex flex-wrap gap-6 justify-center text-sm">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="shield-check" class="w-5 h-5 text-lime"></i>
+                    <span class="text-white">Verified Professionals</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <i data-lucide="lock" class="w-5 h-5 text-lime"></i>
+                    <span class="text-white">Secure Payments</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <i data-lucide="headphones" class="w-5 h-5 text-lime"></i>
+                    <span class="text-white">Expert Support</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- === FOOTER === -->
+    <footer class="bg-navy text-white border-t border-gray-800 pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-12 mb-16">
+            <!-- Col 1 -->
+            <div>
+                <div class="mb-8 flex items-center gap-2">
+                    <img alt="The ADU Exchange Logo"
+                        style="height:60px;width:auto;object-fit:contain;border-radius:8px;"
+                        src="ADU Depot Logo Square.PNG" />
+                </div>
+                <p class="text-gray-400 text-sm leading-relaxed max-w-xs">
+                    The Department Store for ADUs. Connecting homeowners with qualified professionals across New
+                    England.
+                </p>
+            </div>
+
+            <!-- Col 2 -->
+            <div>
+                <h4 class="font-bold text-lg mb-6 text-lime uppercase tracking-widest text-xs">For Homeowners</h4>
+                <ul class="space-y-4 text-sm text-gray-400 font-medium">
+                    <li><a href="https://theaduexchange.com/adu-exchange-trade-partner-search.html" class="hover:text-white transition block">Find Trades</a></li>
+                    <li><a href="#aisles" class="hover:text-white transition block">Browse by Phase</a></li>
+                    <li><a href="index.html#feasibility" class="hover:text-white transition block">Feasibility
+                            Center</a></li>
+                    <li><a href="index.html#diy-package" class="hover:text-white transition block">DIY Package</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 3 -->
+            <div>
+                <h4 class="font-bold text-lg mb-6 text-lime uppercase tracking-widest text-xs">For Trades</h4>
+                <ul class="space-y-4 text-sm text-gray-400 font-medium">
+                    <li><a href="https://theaduexchange.com/adu-exchange-trade-partner-sign-up.html" class="hover:text-white transition block">Master Builder Program</a>
+                    </li>
+                    <li><a href="#aisles" class="hover:text-white transition block">Browse Aisles</a></li>
+                    <li><a href="#portfolio" class="hover:text-white transition block">Portfolio</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 4 -->
+            <div>
+                <h4 class="font-bold text-lg mb-6 text-lime uppercase tracking-widest text-xs">Resources</h4>
+                <ul class="space-y-4 text-sm text-gray-400 font-medium">
+                    <li><a href="#materials-supplies-aisle" class="hover:text-white transition block">Materials &
+                            Supplies</a></li>
+                    <li><a href="index.html#feasibility" class="hover:text-white transition block">Feasibility
+                            Center</a></li>
+                    <li><a href="index.html#diy-package" class="hover:text-white transition block">DIY Package</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 5 -->
+            <div>
+                <h4 class="font-bold text-lg mb-6 text-lime uppercase tracking-widest text-xs">Contact</h4>
+                <ul class="space-y-4 text-sm text-gray-400 font-medium">
+                    <li class="flex items-center gap-3"><i data-lucide="map-pin" class="h-4 w-4 text-gray-500"></i>
+                        Swansea, MA</li>
+                    <li class="flex items-center gap-3"><i data-lucide="mail" class="h-4 w-4 text-gray-500"></i> <a
+                            href="mailto:info@aduexchange.com"
+                            class="hover:text-white transition">info@aduexchange.com</a></li>
+                    <!--<li class="flex items-center gap-3"><i data-lucide="phone" class="h-4 w-4 text-gray-500"></i> (508)-->
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div
+            class="max-w-7xl mx-auto px-4 pt-8 border-t border-gray-800 text-center md:text-left flex flex-col md:flex-row justify-between items-center">
+            <p class="text-gray-600 text-xs">© 2025 The ADU Exchange. All Rights Reserved.</p>
+            <div class="flex gap-8 mt-4 md:mt-0 text-xs text-gray-500 font-medium">
+                <a href="#privacy" class="hover:text-white transition">Privacy Policy</a>
+                <a href="#terms" class="hover:text-white transition">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Init Icons & Animations -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Initialize Lucide Icons
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+
+            // Mobile Menu Toggle Logic
+            const mobileBtn = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+
+            // Scroll-triggered fade-in for Find-a-Trade section
+            (function () {
+                var els = document.querySelectorAll('.fat-in'), s = 0;
+                var obs = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (e) {
+                        if (e.isIntersecting) {
+                            setTimeout(function () { e.target.classList.add('visible'); }, s);
+                            s += 55;
+                            obs.unobserve(e.target);
+                        }
+                    });
+                }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+                els.forEach(function (el) { obs.observe(el); });
+                setTimeout(function () { s = 0; }, 2500);
+            })();
+        });
+    </script>
+
+</body>
+
+</html>

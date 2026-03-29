@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE ADU EXCHANGE LLC | Homeowner Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0A1A2F',
+                        lime: '#C8FF00',
+                        slate: '#64748b',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --lime: #C8FF00;
+            --lime-bright: #d4ff33;
+            --lime-dark: #a8d900;
+            --bg-dark: #111111;
+            --bg-card: #1a1a1a;
+            --bg-elevated: #222222;
+            --bg-lighter: #2a2a2a;
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --text-muted: rgba(255, 255, 255, 0.5);
+            --border: rgba(255, 255, 255, 0.1);
+            --coral: #ff6b6b;
+            --gold: #D4AF37;
+            --navy: #0A1A2F;
+            --cyan: #00d4ff;
+            --teal: #1A4D5C;
+            --purple: #8b5cf6;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--bg-dark);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Mega Menu Logic (Simple CSS Hover) */
+        .group:hover .mega-menu {
+            display: grid;
+        }
+
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            padding: 8rem 2rem 4rem;
+            display: flex;
+            align-items: center;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('Detached.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text {
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(200, 255, 0, 0.1);
+            border: 1px solid rgba(200, 255, 0, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 100px;
+            color: var(--lime);
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.75rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 span {
+            color: var(--lime);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            max-width: 500px;
+            line-height: 1.7;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: var(--lime);
+            color: var(--bg-dark);
+        }
+
+        .btn-primary:hover {
+            background: var(--lime-bright);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--bg-elevated);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-lighter);
+            border-color: var(--text-muted);
+        }
+
+        /* Toolbox */
+        .toolbox-container {
+            position: relative;
+            animation: slideInRight 0.8s ease-out 0.2s both;
+            perspective: 1000px;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .toolbox {
+            background: linear-gradient(180deg, #1f1f1f 0%, #141414 100%);
+            border: 1px solid rgba(200, 255, 0, 0.2);
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+            box-shadow:
+                0 50px 100px rgba(0, 0, 0, 0.6),
+                0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+                0 0 80px rgba(200, 255, 0, 0.08);
+        }
+
+        .toolbox::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, transparent 30%);
+            pointer-events: none;
+            border-radius: 24px;
+        }
+
+        .toolbox-lid {
+            background: linear-gradient(180deg, var(--lime) 0%, #9ed600 100%);
+            padding: 1.5rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .toolbox-lid::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 50%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, transparent 100%);
+            pointer-events: none;
+        }
+
+        .toolbox-lid::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .toolbox-lid-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .toolbox-lid h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--bg-dark);
+            text-align: center;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.3);
+            letter-spacing: 1px;
+        }
+
+        .toolbox-lid-icon {
+            font-size: 1.75rem;
+            filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.2));
+        }
+
+        .toolbox-handle {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 24px;
+            background: linear-gradient(180deg, #3a3a3a 0%, #2a2a2a 100%);
+            border-radius: 8px 8px 0 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .toolbox-handle::before {
+            content: '';
+            width: 60px;
+            height: 8px;
+            background: linear-gradient(180deg, #4a4a4a 0%, #3a3a3a 100%);
+            border-radius: 4px;
+            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.1) inset;
+        }
+
+        .toolbox-body {
+            padding: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .drawer {
+            background: linear-gradient(180deg, #252525 0%, #1e1e1e 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+            position: relative;
+        }
+
+        .drawer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+        }
+
+        .drawer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(200, 255, 0, 0.05), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .drawer:hover::after {
+            left: 100%;
+        }
+
+        .drawer:hover {
+            border-color: var(--lime);
+            transform: translateX(12px) scale(1.02);
+            box-shadow:
+                -8px 0 30px rgba(200, 255, 0, 0.15),
+                0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .drawer-front {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.25rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .drawer-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            flex-shrink: 0;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .drawer:hover .drawer-icon {
+            transform: scale(1.1);
+        }
+
+        .drawer-icon.trades {
+            background: linear-gradient(135deg, rgba(200, 255, 0, 0.25) 0%, rgba(200, 255, 0, 0.1) 100%);
+            border: 1px solid rgba(200, 255, 0, 0.4);
+            box-shadow: 0 0 20px rgba(200, 255, 0, 0.1);
+        }
+
+        .drawer-icon.bank {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.3) 0%, rgba(212, 175, 55, 0.1) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.1);
+        }
+
+        .drawer-icon.legal {
+            background: linear-gradient(135deg, rgba(10, 26, 47, 0.8) 0%, rgba(10, 26, 47, 0.5) 100%);
+            border: 1px solid rgba(200, 255, 0, 0.4);
+            box-shadow: 0 0 20px rgba(200, 255, 0, 0.08);
+        }
+
+        .drawer-icon.realestate {
+            background: linear-gradient(135deg, rgba(26, 77, 92, 0.4) 0%, rgba(42, 122, 143, 0.2) 100%);
+            border: 1px solid rgba(42, 122, 143, 0.5);
+            box-shadow: 0 0 20px rgba(42, 122, 143, 0.1);
+        }
+
+        .drawer-icon.accessories {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.25) 0%, rgba(0, 212, 255, 0.1) 100%);
+            border: 1px solid rgba(0, 212, 255, 0.4);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.1);
+        }
+
+        .drawer-icon.toolbox {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.25) 0%, rgba(255, 107, 107, 0.1) 100%);
+            border: 1px solid rgba(255, 107, 107, 0.4);
+            box-shadow: 0 0 20px rgba(255, 107, 107, 0.1);
+        }
+
+        .drawer-label {
+            flex: 1;
+        }
+
+        .drawer-label h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.2rem;
+            transition: color 0.3s ease;
+        }
+
+        .drawer:hover .drawer-label h4 {
+            color: var(--lime);
+        }
+
+        .drawer-label p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        .drawer-pull {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding-right: 0.5rem;
+        }
+
+        .drawer-handle {
+            width: 6px;
+            height: 6px;
+            background: #444;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 0 2px #333;
+        }
+
+        .drawer:hover .drawer-handle {
+            background: var(--lime);
+            box-shadow: 0 0 10px rgba(200, 255, 0, 0.5), 0 0 0 2px rgba(200, 255, 0, 0.3);
+        }
+
+        .drawer-arrow {
+            color: var(--lime);
+            font-size: 1.25rem;
+            opacity: 0;
+            transition: all 0.3s ease;
+            transform: translateX(-10px);
+            text-shadow: 0 0 10px rgba(200, 255, 0, 0.5);
+        }
+
+        .drawer:hover .drawer-arrow {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Toolbox glow effect on hover */
+        .toolbox:hover {
+            box-shadow:
+                0 50px 100px rgba(0, 0, 0, 0.6),
+                0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+                0 0 100px rgba(200, 255, 0, 0.12);
+        }
+
+        /* Drawer number badges */
+        .drawer-number {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 24px;
+            height: 24px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .drawer:hover .drawer-number {
+            opacity: 1;
+            background: rgba(200, 255, 0, 0.1);
+            border-color: rgba(200, 255, 0, 0.3);
+            color: var(--lime);
+        }
+
+        /* Mission Section */
+        .mission-section {
+            padding: 6rem 2rem;
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .mission-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .mission-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(200, 255, 0, 0.1);
+            border: 1px solid rgba(200, 255, 0, 0.3);
+            color: var(--lime);
+            padding: 0.5rem 1rem;
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .mission-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.75rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .mission-title span {
+            color: var(--lime);
+        }
+
+        .mission-statement {
+            font-size: 1.35rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .mission-statement strong {
+            color: var(--lime);
+            font-weight: 700;
+        }
+
+        .mission-description {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .mission-divider {
+            width: 80px;
+            height: 4px;
+            background: var(--lime);
+            margin: 2.5rem auto;
+            border-radius: 2px;
+        }
+
+        /* Departments Section */
+        .departments-section {
+            padding: 6rem 2rem;
+            background: var(--bg-dark);
+        }
+
+        .departments-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .departments-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .departments-header h2 span {
+            color: var(--lime);
+        }
+
+        .departments-header p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .departments-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .dept-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: block;
+        }
+
+        .dept-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .dept-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .dept-card:hover {
+            transform: translateY(-8px);
+            border-color: transparent;
+        }
+
+        .dept-card.trades::before {
+            background: var(--lime);
+        }
+
+        .dept-card.trades:hover {
+            border-color: var(--lime);
+            box-shadow: 0 20px 60px rgba(200, 255, 0, 0.15);
+        }
+
+        .dept-card.bank::before {
+            background: linear-gradient(90deg, var(--gold), #F4E4A6);
+        }
+
+        .dept-card.bank:hover {
+            border-color: var(--gold);
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.15);
+        }
+
+        .dept-card.legal::before {
+            background: var(--lime);
+        }
+
+        .dept-card.legal:hover {
+            border-color: var(--lime);
+            box-shadow: 0 20px 60px rgba(200, 255, 0, 0.1);
+        }
+
+        .dept-card.realestate::before {
+            background: linear-gradient(90deg, var(--teal), #2A7A8F);
+        }
+
+        .dept-card.realestate:hover {
+            border-color: var(--teal);
+            box-shadow: 0 20px 60px rgba(26, 77, 92, 0.2);
+        }
+
+        .dept-card.accessories::before {
+            background: linear-gradient(90deg, var(--cyan), #22d3ee);
+        }
+
+        .dept-card.accessories:hover {
+            border-color: var(--cyan);
+            box-shadow: 0 20px 60px rgba(0, 212, 255, 0.15);
+        }
+
+        .dept-card.toolbox::before {
+            background: linear-gradient(90deg, var(--coral), #f97316);
+        }
+
+        .dept-card.toolbox:hover {
+            border-color: var(--coral);
+            box-shadow: 0 20px 60px rgba(255, 107, 107, 0.15);
+        }
+
+        .dept-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .dept-card.trades .dept-icon {
+            background: var(--lime);
+        }
+
+        .dept-card.bank .dept-icon {
+            background: linear-gradient(135deg, var(--gold), #F4E4A6);
+        }
+
+        .dept-card.legal .dept-icon {
+            background: var(--navy);
+            border: 2px solid var(--lime);
+        }
+
+        .dept-card.realestate .dept-icon {
+            background: linear-gradient(135deg, var(--teal), #2A7A8F);
+        }
+
+        .dept-card.accessories .dept-icon {
+            background: linear-gradient(135deg, var(--cyan), #0d9488);
+        }
+
+        .dept-card.toolbox .dept-icon {
+            background: linear-gradient(135deg, var(--coral), #f97316);
+        }
+
+        .dept-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .dept-tagline {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .dept-card.trades .dept-tagline {
+            color: var(--lime);
+        }
+
+        .dept-card.bank .dept-tagline {
+            color: var(--gold);
+        }
+
+        .dept-card.legal .dept-tagline {
+            color: var(--lime);
+        }
+
+        .dept-card.realestate .dept-tagline {
+            color: #2A7A8F;
+        }
+
+        .dept-card.accessories .dept-tagline {
+            color: var(--cyan);
+        }
+
+        .dept-card.toolbox .dept-tagline {
+            color: var(--coral);
+        }
+
+        .dept-card p {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .dept-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .dept-feature {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.4rem 0.75rem;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .dept-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        .dept-card.trades .dept-link {
+            color: var(--lime);
+        }
+
+        .dept-card.bank .dept-link {
+            color: var(--gold);
+        }
+
+        .dept-card.legal .dept-link {
+            color: var(--lime);
+        }
+
+        .dept-card.realestate .dept-link {
+            color: #2A7A8F;
+        }
+
+        .dept-card.accessories .dept-link {
+            color: var(--cyan);
+        }
+
+        .dept-card.toolbox .dept-link {
+            color: var(--coral);
+        }
+
+        .dept-card:hover .dept-link {
+            gap: 0.75rem;
+        }
+
+        /* DIY Empowerment Section */
+        .diy-section {
+            padding: 6rem 2rem;
+            background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-dark) 100%);
+            border-top: 1px solid var(--border);
+        }
+
+        .diy-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .diy-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .diy-text h2 span {
+            color: var(--lime);
+        }
+
+        .diy-text p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .diy-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .diy-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .diy-feature-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(200, 255, 0, 0.1);
+            border: 1px solid rgba(200, 255, 0, 0.3);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .diy-feature h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .diy-feature p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .diy-visual {
+            display: flex;
+            justify-content: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .stat-card {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            border-color: var(--lime);
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--lime);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 5rem 2rem;
+            background: var(--bg-dark);
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .cta-content h2 span {
+            color: var(--lime);
+        }
+
+        .cta-content p {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Footer */
+        footer {
+            background: #0a0a0a;
+            padding: 3rem 2rem 2rem;
+            color: var(--text-primary);
+            border-top: 3px solid var(--lime);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .footer-title {
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+            color: var(--lime);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.6rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--lime);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 2.5rem auto 0;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-bottom p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .region-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            padding: 0.4rem 0.8rem;
+            background: rgba(200, 255, 0, 0.1);
+            border: 1px solid rgba(200, 255, 0, 0.3);
+            border-radius: 6px;
+            color: var(--lime);
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text {
+                order: 2;
+            }
+
+            .toolbox-container {
+                order: 1;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+
+            .hero p {
+                margin: 0 auto 2rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .diy-content {
+                grid-template-columns: 1fr;
+            }
+
+            .diy-visual {
+                order: -1;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .departments-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.75rem;
+            }
+
+            .departments-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .mission-title {
+                font-size: 2.25rem;
+            }
+
+            .diy-features {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 768px) {
+            .hero {
+                padding: 7rem 1.5rem 3rem;
+            }
+
+            .hero h1 {
+                font-size: 2.25rem;
+            }
+
+            .mission-section,
+            .departments-section,
+            .diy-section,
+            .cta-section {
+                padding: 3rem 1.5rem;
+            }
+
+            .departments-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mission-statement {
+                font-size: 1.15rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- === TOP NAVIGATION === -->
+    <nav class="bg-navy text-white sticky top-0 z-50 shadow-lg border-b-4 border-lime">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <!-- Logo -->
+                <div aria-label="The ADU Exchange Home" class="flex-shrink-0 flex items-center cursor-pointer" onclick="window.location.href='https://theaduexchange.com/index.html'">
+                    <img alt="The ADU Exchange Logo" class="h-14 w-auto object-contain rounded-lg"
+                        src="ADU Depot Logo Square.PNG" />
+                </div>
+                <!-- Desktop Menu -->
+                <div aria-label="Primary" class="hidden md:flex items-center space-x-8">
+                    <a class="hover:text-lime transition font-medium" href="index.html">
+                        Home
+                    </a>
+                    <!-- Department Mega Menu Trigger -->
+                    <div class="relative group py-6">
+                        <button aria-expanded="false" aria-haspopup="true"
+                            class="flex items-center gap-1 hover:text-lime transition font-semibold">
+                            Departments
+                            <i class="h-4 w-4" data-lucide="chevron-down">
+                            </i>
+                        </button>
+                        <!-- Dropdown -->
+                        <div
+                            class="mega-menu hidden absolute left-1/2 -translate-x-1/2 mt-6 w-[750px] bg-white text-navy shadow-2xl rounded-lg p-6 border-t-4 border-lime grid-cols-3 gap-4 z-50">
+                            <a class="block p-4 hover:bg-gray-50 rounded-lg transition"
+                                href="https://theaduexchange.com/Homeowners-Central-Adu-Exchange.html">
+                                <div class="text-lime font-bold text-xs uppercase mb-1">
+                                    DIY &amp; Planning
+                                </div>
+                                <div class="font-serif font-bold text-lg">
+                                    Homeowners
+                                </div>
+                                <div class="text-sm text-gray-500">
+                                    Feasibility, Designs &amp; The $2,500 Package
+                                </div>
+                            </a>
+                            <a class="block p-4 hover:bg-gray-50 rounded-lg transition"
+                                href="https://theaduexchange.com/trades-portal.html">
+                                <div class="text-lime font-bold text-xs uppercase mb-1">
+                                    Pro Desk
+                                </div>
+                                <div class="font-serif font-bold text-lg">
+                                    Trades &amp; Builders
+                                </div>
+                                <div class="text-sm text-gray-500">
+                                    Get leads, view scopes &amp; referral program
+                                </div>
+                            </a>
+                            <a class="block p-4 hover:bg-gray-50 rounded-lg transition"
+                                href="https://theaduexchange.com/real-estate-pros.html">
+                                <div class="text-lime font-bold text-xs uppercase mb-1">
+                                    Affiliate Center
+                                </div>
+                                <div class="font-serif font-bold text-lg">
+                                    Real Estate Professionals
+                                </div>
+                                <div class="text-sm text-gray-500">
+                                    Win listings &amp; boost GCI with ADUs
+                                </div>
+                            </a>
+                            <a class="block p-4 hover:bg-gray-50 rounded-lg transition"
+                                href="https://theaduexchange.com/bank-vault-financing.html">
+                                <div class="text-lime font-bold text-xs uppercase mb-1">
+                                    Financial Services
+                                </div>
+                                <div class="font-serif font-bold text-lg">
+                                    Financing - The Bank Vault
+                                </div>
+                                <div class="text-sm text-gray-500">
+                                    Loans, HELOCs &amp; financial strategies
+                                </div>
+                            </a>
+                            <a class="block p-4 hover:bg-gray-50 rounded-lg transition"
+                                href="https://theaduexchange.com/courthouse_home_with_insurance-1.html">
+                                <div class="text-lime font-bold text-xs uppercase mb-1">
+                                    Legal Services
+                                </div>
+                                <div class="font-serif font-bold text-lg">
+                                    Legal and Permitting - The Court House
+                                </div>
+                                <div class="text-sm text-gray-500">
+                                    Contracts, permits &amp; compliance guidance
+                                </div>
+                            </a>
+                            <a class="block p-4 hover:bg-gray-50 rounded-lg transition relative"
+                                href="https://theaduexchange.com/accessories-hub-furniture.html">
+                                <div class="text-lime font-bold text-xs uppercase mb-1">
+                                    Accessories
+                                </div>
+                                <div class="font-serif font-bold text-lg">
+                                    Solar • Smart Home • ADA
+                                </div>
+                                <div class="text-sm text-gray-500">
+                                    Complete your ADU with smart upgrades
+                                </div>
+                            </a>
+                            <a class="block p-4 hover:bg-gray-50 rounded-lg transition relative"
+                                href="https://theaduexchange.com/breaking-adu-news.html">
+                                <div class="text-lime font-bold text-xs uppercase mb-1">
+                                    LOCAL ADU NEWS
+                                </div>
+                                <div class="font-serif font-bold text-lg">
+                                    The News Room
+                                </div>
+                                <div class="text-sm text-gray-500">
+                                    The latest ADU news and updates around the New England region
+                                </div>
+                            </a>
+                            <a class="block p-4 hover:bg-gray-50 rounded-lg transition relative"
+                                href="https://theaduexchange.com/adu-exchange-building-department-resource-initiative.html">
+                                <div class="text-lime font-bold text-xs uppercase mb-1">
+                                    MUNICIPALITY RESOURCES
+                                </div>
+                                <div class="font-serif font-bold text-lg">
+                                    Town Hall - The Municipality Resource Center
+                                </div>
+                                <div class="text-sm text-gray-500">
+                                    Helping municipalities streamline their ADU permitting process
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <a class="hover:text-lime transition font-medium" href="https://theaduexchange.com/index.html#feasibility">
+                        Feasibility Center
+                    </a>
+                    <a class="hover:text-lime transition font-medium"
+                        href="https://theaduexchange.com/adu-exchange-adu-blueprint-marketplace.html">
+                        Designs
+                    </a>
+                    <a class="hover:text-lime transition font-medium"
+                        href="https://theaduexchange.com/about-the-adu-exchange.html">
+                        About Us
+                    </a>
+                </div>
+                <!-- Right Actions -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <a class="bg-white text-navy px-4 py-2 rounded font-bold text-sm hover:bg-lime transition shadow-md uppercase tracking-wider"
+                        href="https://theaduexchange.com/adu-exchange-easy-solution.html">
+                        The Easy Solution
+                    </a>
+                </div>
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button aria-label="Open navigation menu" class="text-white hover:text-lime p-2"
+                        id="mobile-menu-button">
+                        <i class="h-8 w-8" data-lucide="menu">
+                        </i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu Panel -->
+        <div class="md:hidden hidden bg-navy border-t border-lime transition-all duration-300 ease-in-out"
+            id="mobile-menu">
+            <div class="px-4 py-4 space-y-3">
+                <a class="block text-white hover:text-lime font-medium py-2" href="index.html">
+                    Home
+                </a>
+                <a class="block text-white hover:text-lime font-medium py-2"
+                    href="https://theaduexchange.com/Homeowners-Central-Adu-Exchange.html">
+                    Homeowners
+                </a>
+                <a class="block text-white hover:text-lime font-medium py-2"
+                    href="https://theaduexchange.com/trades-portal.html">
+                    Trades &amp; Builders
+                </a>
+                <a class="block text-white hover:text-lime font-medium py-2"
+                    href="https://theaduexchange.com/real-estate-pros.html">
+                    Real Estate Professionals
+                </a>
+                <a class="block text-white hover:text-lime font-medium py-2"
+                    href="https://theaduexchange.com/bank-vault-financing.html">
+                    Financing - The Bank Vault
+                </a>
+                <a class="block text-white hover:text-lime font-medium py-2"
+                    href="https://theaduexchange.com/courthouse_home_with_insurance-1.html">
+                    Legal - The Court House
+                </a>
+                <a class="block text-white hover:text-lime font-medium py-2"
+                    href="https://theaduexchange.com/accessories-hub-furniture.html">
+                    Accessories
+                </a>
+                <a class="block text-white hover:text-lime font-medium py-2"
+                    href="https://theaduexchange.com/breaking-adu-news.html">
+                    The News Room
+                </a>
+                <a class="block text-white hover:text-lime font-medium py-2"
+                    href="https://theaduexchange.com/adu-exchange-building-department-resource-initiative.html">
+                    Municipality Resources
+                </a>
+                <a class="block text-white hover:text-lime font-medium py-2" href="https://theaduexchange.com/index.html#feasibility">
+                    Feasibility Center
+                </a>
+                <a class="block text-white hover:text-lime font-medium py-2"
+                    href="https://theaduexchange.com/adu-exchange-adu-blueprint-marketplace.html">
+                    Designs
+                </a>
+                <a class="block text-white hover:text-lime font-medium py-2" href="https://theaduexchange.com/adu-depot-coming-soon.html">
+                    Shop
+                </a>
+                <a class="block text-lime hover:text-white font-bold py-2 uppercase"
+                    href="https://theaduexchange.com/adu-exchange-easy-solution.html">
+                    The Easy
+                    Solution
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="hero-badge">
+                    <span>🏠</span> The Department Store for ADUs
+                </div>
+                <h1>Your <span>ADU Journey</span> Starts Here</h1>
+                <p>Everything you need to plan, finance, permit, and build your Accessory Dwelling Unit — organized,
+                    accessible, and designed for homeowners like you.</p>
+                <div class="hero-buttons">
+                    <a href="https://theaduexchange.com/adu-depot-coming-soon.html" class="btn btn-primary">
+                        <span>🧰</span> Open The Tool Box
+                    </a>
+                    <a href="#departments" class="btn btn-secondary">
+                        <span>🏪</span> Explore Departments
+                    </a>
+                </div>
+            </div>
+
+            <div class="toolbox-container">
+                <div class="toolbox">
+                    <div class="toolbox-handle"></div>
+                    <div class="toolbox-lid">
+                        <div class="toolbox-lid-content">
+                            <span class="toolbox-lid-icon">🧰</span>
+                            <h3>THE TOOL BOX</h3>
+                        </div>
+                    </div>
+                    <div class="toolbox-body">
+                        <a href="https://theaduexchange.com/trades-portal.html" class="drawer">
+                            <div class="drawer-front">
+                                <div class="drawer-icon trades">🔨</div>
+                                <div class="drawer-label">
+                                    <h4>Find a Trade</h4>
+                                    <p>Builders, contractors & craftsmen</p>
+                                </div>
+                                <div class="drawer-pull">
+                                    <span class="drawer-handle"></span>
+                                    <span class="drawer-handle"></span>
+                                </div>
+                                <span class="drawer-arrow">→</span>
+                            </div>
+                        </a>
+                        <a href="https://theaduexchange.com/bank-vault-financing.html" class="drawer">
+                            <div class="drawer-front">
+                                <div class="drawer-icon bank">🏦</div>
+                                <div class="drawer-label">
+                                    <h4>The Bank Vault</h4>
+                                    <p>Financing & lenders</p>
+                                </div>
+                                <div class="drawer-pull">
+                                    <span class="drawer-handle"></span>
+                                    <span class="drawer-handle"></span>
+                                </div>
+                                <span class="drawer-arrow">→</span>
+                            </div>
+                        </a>
+                        <a href="https://theaduexchange.com/courthouse_home_with_insurance-1.html" class="drawer">
+                            <div class="drawer-front">
+                                <div class="drawer-icon legal">⚖️</div>
+                                <div class="drawer-label">
+                                    <h4>The Court House</h4>
+                                    <p>Legal, zoning & permits</p>
+                                </div>
+                                <div class="drawer-pull">
+                                    <span class="drawer-handle"></span>
+                                    <span class="drawer-handle"></span>
+                                </div>
+                                <span class="drawer-arrow">→</span>
+                            </div>
+                        </a>
+                        <a href="https://theaduexchange.com/real-estate-pros.html" class="drawer">
+                            <div class="drawer-front">
+                                <div class="drawer-icon realestate">🏡</div>
+                                <div class="drawer-label">
+                                    <h4>Real Estate</h4>
+                                    <p>ADU-specialized agents</p>
+                                </div>
+                                <div class="drawer-pull">
+                                    <span class="drawer-handle"></span>
+                                    <span class="drawer-handle"></span>
+                                </div>
+                                <span class="drawer-arrow">→</span>
+                            </div>
+                        </a>
+                        <a href="https://theaduexchange.com/accessories-hub-furniture.html" class="drawer">
+                            <div class="drawer-front">
+                                <div class="drawer-icon accessories">⚡</div>
+                                <div class="drawer-label">
+                                    <h4>Accessories</h4>
+                                    <p>Solar, smart home & more</p>
+                                </div>
+                                <div class="drawer-pull">
+                                    <span class="drawer-handle"></span>
+                                    <span class="drawer-handle"></span>
+                                </div>
+                                <span class="drawer-arrow">→</span>
+                            </div>
+                        </a>
+                        <a href="https://theaduexchange.com/adu-depot-coming-soon.html" class="drawer">
+                            <div class="drawer-front">
+                                <div class="drawer-icon toolbox">🛠️</div>
+                                <div class="drawer-label">
+                                    <h4>The Tool Box</h4>
+                                    <p>DIY planning tools & calculators</p>
+                                </div>
+                                <div class="drawer-pull">
+                                    <span class="drawer-handle"></span>
+                                    <span class="drawer-handle"></span>
+                                </div>
+                                <span class="drawer-arrow">→</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission-section">
+        <div class="mission-content">
+            <div class="mission-label">
+                <span>💡</span> Our Mission
+            </div>
+            <h2 class="mission-title">Why <span>THE ADU EXCHANGE LLC</span> Exists</h2>
+            <p class="mission-statement">
+                To make ADUs <strong>Accessible</strong> and <strong>Affordable</strong> to <strong>ALL</strong>
+                Homeowners.
+            </p>
+            <div class="mission-divider"></div>
+            <p class="mission-description">
+                Building an ADU shouldn't require insider knowledge, endless Google searches, or expensive consultants.
+                We believe every homeowner deserves access to the same tools, professionals, and resources —
+                organized in one place, at the right time, guiding you from dream to done.
+            </p>
+        </div>
+    </section>
+
+    <!-- Mission Section (Duplicate) -->
+    <section class="mission-section">
+        <div class="mission-content">
+            <div class="mission-label">
+                <span>💡</span> The Journey
+            </div>
+            <h2 class="mission-title">Learn <span>About The ADU Journey</span> HERE </h2>
+            <p class="mission-statement">
+                Researching and building an ADU can be <strong>Complex</strong> and <strong>Time Comsuming</strong> for
+                <strong>ANY</strong>
+                Homeowners. We are here to simplify the steps and fast track the entire process for you.
+            </p>
+            <div class="mission-divider"></div>
+            <p class="mission-description">
+                Click here to get started for free.
+            </p>
+            <div style="margin-top: 2.5rem;">
+                <a href="https://theaduexchange.com/adu-build-journey.html" class="btn btn-primary">
+                    <span>🧰</span> Start Your Journey
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Departments Section -->
+    <section class="departments-section" id="departments">
+        <div class="departments-header">
+            <div class="mission-label">
+                <span>🏪</span> The Departments
+            </div>
+            <h2>Everything You Need, <span>All in One Place</span></h2>
+            <p>Each department exists to solve a specific challenge in your ADU journey</p>
+        </div>
+
+        <div class="departments-grid">
+            <!-- Trades -->
+            <a href="https://theaduexchange.com/trades-portal.html" class="dept-card trades">
+                <div class="dept-icon">🔨</div>
+                <h3>Find a Trade</h3>
+                <p class="dept-tagline">The Builder's Workshop</p>
+                <p>Building an ADU requires skilled hands — from architects and general contractors to electricians,
+                    plumbers, and finish carpenters. We connect you with verified, ADU-experienced professionals who
+                    understand the unique challenges of accessory dwelling construction.</p>
+                <div class="dept-features">
+                    <span class="dept-feature">✓ Design</span>
+                    <span class="dept-feature">✓ Build</span>
+                    <span class="dept-feature">✓ Accessories</span>
+                    <span class="dept-feature">✓ Supplies</span>
+                </div>
+                <span class="dept-link">Explore Trades →</span>
+            </a>
+
+            <!-- Bank Vault -->
+            <a href="https://theaduexchange.com/bank-vault-financing.html" class="dept-card bank">
+                <div class="dept-icon">🏦</div>
+                <h3>The Bank Vault</h3>
+                <p class="dept-tagline">Financing Made Simple</p>
+                <p>ADUs require capital, but financing options can be confusing. HELOCs, construction loans, FHA 203k,
+                    cash-out refinance — we help you understand your options and connect with lenders who specialize in
+                    ADU financing for Massachusetts and Rhode Island homeowners.</p>
+                <div class="dept-features">
+                    <span class="dept-feature">✓ Banks</span>
+                    <span class="dept-feature">✓ Credit Unions</span>
+                    <span class="dept-feature">✓ ADU Programs</span>
+                    <span class="dept-feature">✓ Advisors</span>
+                </div>
+                <span class="dept-link">Find Financing →</span>
+            </a>
+
+            <!-- Court House -->
+            <a href="https://theaduexchange.com/courthouse_home_with_insurance-1.html" class="dept-card legal">
+                <div class="dept-icon">⚖️</div>
+                <h3>The Court House</h3>
+                <p class="dept-tagline">Navigate the Red Tape</p>
+                <p>Permits, zoning variances, setback requirements, legal contracts — the bureaucratic maze can stop
+                    projects before they start. Our legal and permitting professionals help you understand regulations,
+                    prepare applications, and protect your investment.</p>
+                <div class="dept-features">
+                    <span class="dept-feature">✓ Permits</span>
+                    <span class="dept-feature">✓ Legal</span>
+                    <span class="dept-feature">✓ Zoning</span>
+                    <span class="dept-feature">✓ Title</span>
+                </div>
+                <span class="dept-link">Get Legal Help →</span>
+            </a>
+
+            <!-- Real Estate -->
+            <a href="https://theaduexchange.com/real-estate-pros.html" class="dept-card realestate">
+                <div class="dept-icon">🏡</div>
+                <h3>Real Estate</h3>
+                <p class="dept-tagline">ADU-Smart Agents</p>
+                <p>Whether you're buying a property with ADU potential, selling a home with an existing unit, or
+                    evaluating the value an ADU adds — you need agents who understand this unique market. Our certified
+                    agents specialize in ADU transactions.</p>
+                <div class="dept-features">
+                    <span class="dept-feature">✓ Buyers Agents</span>
+                    <span class="dept-feature">✓ Sellers Agents</span>
+                    <span class="dept-feature">✓ Valuations</span>
+                    <span class="dept-feature">✓ Investment</span>
+                </div>
+                <span class="dept-link">Find an Agent →</span>
+            </a>
+
+            <!-- Accessories -->
+            <a href="https://theaduexchange.com/accessories-hub-furniture.html" class="dept-card accessories">
+                <div class="dept-icon">⚡</div>
+                <h3>Accessories</h3>
+                <p class="dept-tagline">Upgrade & Enhance</p>
+                <p>Modern ADUs deserve modern features — solar panels for energy independence, smart home technology for
+                    convenience, accessibility features for aging in place, and security systems for peace of mind. Find
+                    certified vendors for every upgrade.</p>
+                <div class="dept-features">
+                    <span class="dept-feature">✓ Solar</span>
+                    <span class="dept-feature">✓ Smart Home</span>
+                    <span class="dept-feature">✓ ADA</span>
+                    <span class="dept-feature">✓ Security</span>
+                </div>
+                <span class="dept-link">Shop Accessories →</span>
+            </a>
+
+            <!-- The Tool Box -->
+            <a href="https://theaduexchange.com/adu-depot-coming-soon.html" class="dept-card toolbox">
+                <div class="dept-icon">🧰</div>
+                <h3>The Tool Box</h3>
+                <p class="dept-tagline">DIY Planning Power</p>
+                <p>You don't need expensive consultants. Our free, powerful tools help you analyze feasibility, navigate
+                    permits, plan your budget, and manage your entire ADU project — designed specifically for hands-on
+                    homeowners who want to take control.</p>
+                <div class="dept-features">
+                    <span class="dept-feature">✓ BYOT Builder</span>
+                    <span class="dept-feature">✓ PermitPac</span>
+                    <span class="dept-feature">✓ Feasibility</span>
+                    <span class="dept-feature">✓ DIY Planner</span>
+                </div>
+                <span class="dept-link">Open Tool Box →</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- DIY Empowerment Section -->
+    <section class="diy-section">
+        <div class="diy-content">
+            <div class="diy-text">
+                <h2>Built for <span>DIY Dreamers</span> & Doers</h2>
+                <p>You don't need to hire expensive consultants or spend weeks researching. Our tools and resources are
+                    designed to empower you — whether you're planning your first ADU or your fifth.</p>
+
+                <div class="diy-features">
+                    <div class="diy-feature">
+                        <div class="diy-feature-icon">🔧</div>
+                        <div>
+                            <h4>BYOT Builder</h4>
+                            <p>Build your own custom planning toolkit</p>
+                        </div>
+                    </div>
+                    <div class="diy-feature">
+                        <div class="diy-feature-icon">📋</div>
+                        <div>
+                            <h4>PermitPac</h4>
+                            <p>Town-by-town permit requirements</p>
+                        </div>
+                    </div>
+                    <div class="diy-feature">
+                        <div class="diy-feature-icon">📊</div>
+                        <div>
+                            <h4>Feasibility Tool</h4>
+                            <p>Analyze your property's ADU potential</p>
+                        </div>
+                    </div>
+                    <div class="diy-feature">
+                        <div class="diy-feature-icon">📐</div>
+                        <div>
+                            <h4>DIY Planner</h4>
+                            <p>Budget, timeline & project management</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="diy-visual">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">🧰</div>
+                        <div class="stat-label">The ADU Exchange Proprietary MA & RI Knowledge-Packed Tools</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">MA+RI</div>
+                        <div class="stat-label">Local Focus</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">5</div>
+                        <div class="stat-label">Departments</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Access</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Ready to <span>Build Your Dream?</span></h2>
+            <p>Join thousands of Massachusetts and Rhode Island homeowners unlocking their property's potential.</p>
+            <div class="cta-buttons">
+                <a href="https://theaduexchange.com/adu-depot-coming-soon.html" class="btn btn-primary">
+                    <span>🧰</span> Open The Tool Box
+                </a>
+                <a href="#departments" class="btn btn-secondary">
+                    <span>🏪</span> Browse Departments
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="#" class="logo flex items-center gap-3 no-underline">
+                    <img src="ADU Depot Logo Square.PNG" alt="ADU Exchange Logo" class="w-21 h-20 object-contain">
+                </a>
+                <p>The ADU Exchange. Everything you need to plan, finance, permit, and build your Accessory
+                    Dwelling Unit.</p>
+                <div class="region-badge">
+                    <span>📍</span> Serving all of New England
+                </div>
+            </div>
+            <div>
+                <h4 class="footer-title">Departments</h4>
+                <ul class="footer-links">
+                    <li><a href="https://theaduexchange.com/trades-portal.html">Find a Trade</a></li>
+                    <li><a href="https://theaduexchange.com/bank-vault-financing.html">The Bank Vault</a></li>
+                    <li><a href="https://theaduexchange.com/courthouse_home_with_insurance-1.html">The Court House</a>
+                    </li>
+                    <li><a href="https://theaduexchange.com/real-estate-pros.html">Real Estate</a></li>
+                    <li><a href="https://theaduexchange.com/accessories-hub-furniture.html">Accessories</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">Tools</h4>
+                <ul class="footer-links">
+                    <li><a href="https://theaduexchange.com/adu-depot-coming-soon.html">BYOT Builder</a></li>
+                    <li><a href="https://theaduexchange.com/adu-depot-coming-soon.html">PermitPac</a></li>
+                    <li><a href="https://theaduexchange.com/adu-depot-coming-soon.html">Feasibility Tool</a></li>
+                    <li><a href="https://theaduexchange.com/adu-depot-coming-soon.html">DIY Planner</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">Resources</h4>
+                <ul class="footer-links">
+                    <li><a href="https://theaduexchange.com/most-common-adu-types.html">Types of ADUs</a></li>
+                    <li><a href="https://theaduexchange.com/roi-calculator.html">ROI Calculator</a></li>
+                    <li><a href="https://theaduexchange.com/adu-exchange-adu-blueprint-marketplace.html">Design
+                            Library</a></li>
+                    <li><a href="https://theaduexchange.com/adu-depot-coming-soon.html">Webinars</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">Company</h4>
+                <ul class="footer-links">
+                    <li><a href="https://theaduexchange.com/adu-depot-coming-soon.html">About Us</a></li>
+                    <li><a href="https://theaduexchange.com/adu-depot-coming-soon.html">Contact</a></li>
+                    <li><a href="https://theaduexchange.com/privacy.html">Privacy Policy</a></li>
+                    <li><a href="https://theaduexchange.com/TOS.html">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 THE ADU EXCHANGE LLC. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Initialize Lucide Icons
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+
+            // Mobile Menu Toggle Logic
+            const mobileBtn = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
